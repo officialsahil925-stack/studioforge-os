@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>DRIVE &amp; SHINE — Scroll Cinema Flagship</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--acc:#d4af6a;--bg:#040507;--ink:#f5f6f8;--muted:#9ea6b5}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;background:var(--bg)}
+    body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(4,5,7,.85),transparent)}
+    .brand{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.14em;color:#fff}.brand span{color:var(--acc)}
+    .nbtns{display:flex;gap:8px}
+    .pill{padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);background:rgba(4,5,7,.55);backdrop-filter:blur(10px);color:#fff;text-decoration:none;cursor:pointer}
+    .pill.g{background:var(--acc);color:#050608;border-color:var(--acc)}
+    .track{position:relative;height:250vh}
+    .stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#040507}
+    .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none}
+    .after{clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0);will-change:clip-path}
+    .beam{position:absolute;top:0;bottom:0;left:calc(var(--p,0) * 100%);width:3px;background:#fff;box-shadow:0 0 24px 6px rgba(255,255,255,.85),0 0 55px 12px rgba(212,175,106,.75);z-index:4;pointer-events:none}
+    .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 35%,rgba(4,5,7,.72) 100%),linear-gradient(180deg,rgba(4,5,7,.45) 0%,transparent 35%,rgba(4,5,7,.88) 100%);z-index:5;pointer-events:none}
+    .hud{position:absolute;left:0;right:0;bottom:8vh;z-index:6;padding:0 22px;max-width:1200px;margin:0 auto;pointer-events:none}
+    .kicker{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+    .big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.3rem,11vw,7.4rem);line-height:.9;letter-spacing:.02em;color:#fff;text-shadow:0 12px 40px rgba(0,0,0,.75)}
+    .cue{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .finale{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden;padding:90px 18px 46px}
+    .fwrap{position:relative;z-index:6;width:100%;max-width:1180px;margin:0 auto;display:grid;gap:28px;align-items:end}
+    @media(min-width:860px){.fwrap{grid-template-columns:1.1fr .9fr;align-items:center}}
+    .glass{background:rgba(9,11,16,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+    .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+    .ch{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#d7dce6;font-size:11px;font-weight:700;cursor:pointer}
+    .ch.on{background:var(--acc);color:#050608;border-color:var(--acc)}
+    .pkg{width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+    .pkg.on{border-color:var(--acc);background:rgba(212,175,106,.14)}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:13px;margin-bottom:8px}
+    .cta{width:100%;padding:14px;border-radius:14px;border:0;background:var(--acc);color:#050608;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;margin-top:4px}
+    .okbox{display:none;text-align:center;padding:24px 10px}.okbox.on{display:block}
+    .check{width:56px;height:56px;border-radius:50%;background:#22c55e;color:#040507;font-size:28px;font-weight:900;display:grid;place-items:center;margin:0 auto 12px}
+    .adm{position:fixed;inset:0;z-index:80;background:rgba(3,4,7,.92);backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:16px}.adm.on{display:flex}
+    .abox{width:100%;max-width:740px;max-height:86vh;overflow:auto;background:#0a0d14;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px}
+    table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}th,td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+    .st{padding:4px 10px;border-radius:999px;border:0;font-size:10px;font-weight:800;cursor:pointer;background:#22c55e;color:#040507}
+    .st.c{background:#38bdf8}.st.d{background:#d4af6a}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">DRIVE <span>&amp;</span> SHINE</div>
+    <div class="nbtns">
+      <button id="admBtn" class="pill">Admin</button>
+      <a href="#book" class="pill g">Book Detail</a>
+    </div>
+  </nav>
+
+  <section class="track" id="t1" style="--p:0.06">
+    <div class="stage">
+      <img class="layer" data-img="s1" alt="Dirty SUV">
+      <img class="layer after" data-img="s2" alt="Mirror Clean SUV">
+      <div class="beam"></div><div class="vig"></div>
+      <div class="hud">
+        <div class="kicker">Balitikuri, Howrah • Luxury Detailing Bay</div>
+        <h1 class="big" id="h1">BRING IT DIRTY.</h1>
+        <div class="cue" id="c1">↓ Scroll To Wash It</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="track" id="t2" style="--p:0.06">
+    <div class="stage">
+      <img class="layer" data-img="s3" alt="Paint Swirls Macro">
+      <img class="layer after" data-img="s4" alt="9H Ceramic Glass">
+      <div class="beam"></div><div class="vig"></div>
+      <div class="hud">
+        <div class="kicker">3-Step Paint Correction + 9H Ceramic</div>
+        <h2 class="big" id="h2">LOOK CLOSER.</h2>
+        <div class="cue" id="c2">↓ Scroll To Remove Swirls</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale" id="book">
+    <img class="layer" data-img="s5" alt="Golden Sunset Garage">
+    <div class="vig" style="background:linear-gradient(90deg,rgba(4,5,7,.55) 0%,rgba(4,5,7,.25) 45%,rgba(4,5,7,.88) 100%)"></div>
+    <div class="fwrap">
+      <div>
+        <div class="kicker">Showroom Handover • Howrah</div>
+        <h2 class="big">KEYS BACK.<br>JAW DROPS.</h2>
+        <p style="color:#d6dce8;font-size:14px;max-width:440px;margin-top:10px">Lock your bay slot in 15 seconds. Direct WhatsApp confirmation + live studio queue tracking.</p>
+      </div>
+      <div class="glass">
+        <div id="bForm">
+          <div class="kicker" style="margin-bottom:4px">Book Your Detail</div>
+          <div class="chips" id="vehChips"></div>
+          <div id="pkgList"></div>
+          <div class="g2"><input id="bName" placeholder="Your Name"><input id="bPhone" placeholder="Phone / WhatsApp"></div>
+          <div class="g2"><input id="bCar" placeholder="Vehicle Model (e.g. Creta / X5)"><input id="bDate" type="date"></div>
+          <button id="subBtn" class="cta">Confirm Booking — ₹4,999 →</button>
+        </div>
+        <div id="bDone" class="okbox">
+          <div class="check">✓</div>
+          <h3 class="big" style="font-size:2.4rem">YOUR DETAIL IS BOOKED.</h3>
+          <p style="color:var(--muted);font-size:13px;margin:8px 0 16px">Saved in Admin CRM. Tap below to send instant WhatsApp slot alert.</p>
+          <a id="waLink" target="_blank" class="pill g" style="display:inline-block;padding:12px 22px">Open WhatsApp Confirmation →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="admMod" class="adm"><div class="abox">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.14em;color:var(--acc)">STUDIO LEADS ADMIN</strong>
+      <button id="admClose" class="pill">✕ Close</button>
+    </div>
+    <div id="pinBox" style="margin-top:16px">
+      <input id="pinIn" type="password" placeholder="Enter Owner PIN (Default: 2026)">
+      <button id="pinGo" class="cta">Unlock Leads Dashboard</button>
+      <div id="pinErr" style="color:#f87171;font-size:12px;margin-top:8px"></div>
+    </div>
+    <div id="admData" style="display:none;overflow:auto">
+      <table><thead><tr><th>Buyer</th><th>Vehicle</th><th>Package</th><th>INR</th><th>Status</th></tr></thead><tbody id="lRows"></tbody></table>
+    </div>
+  </div></div>
+
+  <script>
+    const $=id=>document.getElementById(id), KEY="ds_cinema_leads_v1";
+    document.querySelectorAll("[data-img]").forEach(im=>{
+      const n=im.dataset.img; im.src="./"+n+".png";
+      im.onerror=()=>{ if(!im.dataset.f){ im.dataset.f="1"; im.src="./"+n+".jpg"; } };
+    });
+    const tracks=[
+      {el:$("t1"),h:$("h1"),c:$("c1"),a:"BRING IT DIRTY.",b:"SCROLL TO WASH IT.",d:"MIRROR CLEAN.",cur:.06,t:.06},
+      {el:$("t2"),h:$("h2"),c:$("c2"),a:"LOOK CLOSER.",b:"SWIRLS OUT. GLASS ON.",d:"9H CERAMIC SHIELD.",cur:.06,t:.06}
+    ];
+    function onScroll(){
+      tracks.forEach(x=>{
+        const r=x.el.getBoundingClientRect(), span=Math.max(1,r.height-innerHeight);
+        x.t=Math.max(.04,Math.min(1,(-r.top)/span));
+      });
+    }
+    addEventListener("scroll",onScroll,{passive:true}); onScroll();
+    (function loop(){
+      tracks.forEach(x=>{
+        x.cur+=(x.t-x.cur)*.14; x.el.style.setProperty("--p",x.cur.toFixed(4));
+        if(x.cur<.28){x.h.textContent=x.a;x.c.textContent="↓ Keep Scrolling";}
+        else if(x.cur<.82){x.h.textContent=x.b;x.c.textContent=Math.round(x.cur*100)+"% Transformed";}
+        else{x.h.textContent=x.d;x.c.textContent="Next Stage ↓";}
+      });
+      requestAnimationFrame(loop);
+    })();
+    const VEHS=["Hatchback","Sedan","SUV / 4x4","Superbike"], PKGS=[
+      {n:"3-Step Paint Correction",p:2499,s:"Swirl removal + mirror polish"},
+      {n:"9H Ceramic Glass Shield",p:4999,s:"Hydrophobic 3-yr gloss coat"},
+      {n:"Full Interior + Exterior Spa",p:1499,s:"Deep cabin + foam wash"}
+    ];
+    let veh="SUV / 4x4", pi=1;
+    function drawForm(){
+      $("vehChips").innerHTML=VEHS.map(v=>`<button class="ch ${v===veh?"on":""}" onclick="setV('${v}')">${v}</button>`).join("");
+      $("pkgList").innerHTML=PKGS.map((k,i)=>`<button class="pkg ${i===pi?"on":""}" onclick="setP(${i})"><div><strong>${k.n}</strong><div style="font-size:11px;color:#9ea6b5">${k.s}</div></div><strong style="color:#d4af6a">₹${k.p.toLocaleString("en-IN")}</strong></button>`).join("");
+      $("subBtn").textContent=`Confirm Booking — ₹${PKGS[pi].p.toLocaleString("en-IN")} →`;
+    }
+    window.setV=v=>{veh=v;drawForm();}; window.setP=i=>{pi=i;drawForm();}; drawForm();
+    $("subBtn").onclick=()=>{
+      const k=PKGS[pi], lead={buyer:$("bName").value||"Walk-in Client",phone:$("bPhone").value||"NA",car:`${$("bCar").value||veh} (${veh})`,pkg:k.n,price:k.p,date:$("bDate").value||"Next Slot",st:"NEW"};
+      const arr=JSON.parse(localStorage.getItem(KEY)||"[]"); arr.unshift(lead); localStorage.setItem(KEY,JSON.stringify(arr.slice(0,40)));
+      const txt=`*Drive & Shine Booking*\nName: ${lead.buyer}\nVehicle: ${lead.car}\nPackage: ${lead.pkg} (₹${lead.price})\nDate: ${lead.date}`;
+      $("waLink").href="https://wa.me/916292070697?text="+encodeURIComponent(txt);
+      $("bForm").style.display="none"; $("bDone").classList.add("on");
+    };
+    function drawLeads(){
+      const arr=JSON.parse(localStorage.getItem(KEY)||"[]");
+      $("lRows").innerHTML=arr.length?arr.map((l,i)=>`<tr><td><strong>${l.buyer}</strong><div style="color:#9ea6b5;font-size:11px">${l.phone}</div></td><td>${l.car}</td><td>${l.pkg}</td><td style="color:#d4af6a;font-weight:700">₹${Number(l.price).toLocaleString("en-IN")}</td><td><button class="st ${l.st==="CONFIRMED"?"c":l.st==="DONE"?"d":""}" onclick="nxtSt(${i})">${l.st}</button></td></tr>`).join(""):'<tr><td colspan="5" style="color:#9ea6b5">Submit a booking below to see live leads here.</td></tr>';
+    }
+    window.nxtSt=i=>{const o=["NEW","CONFIRMED","DONE"],a=JSON.parse(localStorage.getItem(KEY)||"[]");a[i].st=o[(o.indexOf(a[i].st)+1)%3];localStorage.setItem(KEY,JSON.stringify(a));drawLeads();};
+    $("admBtn").onclick=()=>$("admMod").classList.add("on");
+    $("admClose").onclick=()=>$("admMod").classList.remove("on");
+    $("pinGo").onclick=()=>{if($("pinIn").value.trim()!=="2026"){$("pinErr").textContent="Wrong PIN (use 2026)";return;}$("pinBox").style.display="none";$("admData").style.display="block";drawLeads();};
+  </script>
+</body>
+</html>
