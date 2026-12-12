@@ -7,25 +7,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--acc:#d4af6a;--bg:#040507;--ink:#f5f6f8;--muted:#9ea6b5}
-    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;background:var(--bg)}
-    body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:clip}
     .nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(4,5,7,.88),transparent)}
     .brand{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.14em;color:#fff}
     .nbtns{display:flex;gap:8px}.pill{padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);background:rgba(4,5,7,.58);backdrop-filter:blur(10px);color:#fff;text-decoration:none;cursor:pointer}
     .pill.g{background:var(--acc);color:#050608;border-color:var(--acc)}
-    .track{position:relative;height:240vh}.stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#040507}
-    .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;pointer-events:none;user-select:none}
+    .track{position:relative;height:220vh}.stage{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;background:#040507}
+    .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none}
+    .raw-fx{filter:grayscale(.72) sepia(.32) brightness(.52) contrast(1.18)}
+    .sun-fx{filter:sepia(.28) saturate(1.35) brightness(.85)}
     .after{clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0);will-change:clip-path}
     .beam{position:absolute;top:0;bottom:0;left:calc(var(--p,0) * 100%);width:3px;background:#fff;box-shadow:0 0 24px 6px rgba(255,255,255,.85),0 0 55px 12px var(--acc);z-index:4;pointer-events:none}
-    .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 35%,rgba(4,5,7,.72) 100%),linear-gradient(180deg,rgba(4,5,7,.45) 0%,transparent 35%,rgba(4,5,7,.9) 100%);z-index:5;pointer-events:none}
+    .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 35%,rgba(4,5,7,.7) 100%),linear-gradient(180deg,rgba(4,5,7,.45) 0%,transparent 35%,rgba(4,5,7,.9) 100%);z-index:5;pointer-events:none}
     .hud{position:absolute;left:0;right:0;bottom:8vh;z-index:6;padding:0 20px;max-width:1200px;margin:0 auto;pointer-events:none}
     .kicker{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
     .big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.1rem,11vw,7.2rem);line-height:.9;letter-spacing:.02em;color:#fff;text-shadow:0 12px 40px rgba(0,0,0,.78)}
     .cue{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-    .finale{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden;padding:88px 18px 46px}
+    .finale{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:88px 18px 46px}
     .fwrap{position:relative;z-index:6;width:100%;max-width:1180px;margin:0 auto;display:grid;gap:26px;align-items:end}
     @media(min-width:860px){.fwrap{grid-template-columns:1.1fr .9fr;align-items:center}}
-    .glass{background:rgba(9,11,16,.74);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.68)}
+    .glass{background:rgba(9,11,16,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.68)}
     .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
     .ch{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#d7dce6;font-size:11px;font-weight:700;cursor:pointer}.ch.on{background:var(--acc);color:#050608;border-color:var(--acc)}
     .pkg{width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -41,9 +43,9 @@
 </head>
 <body>
   <nav class="nav"><div class="brand">Drive &amp; Shine</div><div class="nbtns"><button id="admBtn" class="pill">Admin</button><a href="#book" class="pill g">Book Now</a></div></nav>
-  <section class="track" id="t1" style="--p:0.06"><div class="stage"><img class="layer" src="./s1.svg" alt="Before"><img class="layer after" src="./s2.jpg" alt="After"><div class="beam"></div><div class="vig"></div><div class="hud"><div class="kicker">Balitikuri, Howrah • Luxury Detailing Bay</div><h1 class="big" id="h1">BRING IT DIRTY.</h1><div class="cue" id="c1">↓ Scroll To Reveal</div></div></div></section>
-  <section class="track" id="t2" style="--p:0.06"><div class="stage"><img class="layer" src="./s3.svg" alt="Macro Before"><img class="layer after" src="./s4.svg" alt="Macro After"><div class="beam"></div><div class="vig"></div><div class="hud"><div class="kicker">Precision Craft • Close-Up</div><h2 class="big" id="h2">LOOK CLOSER.</h2><div class="cue" id="c2">↓ Scroll To Inspect</div></div></div></section>
-  <section class="finale" id="book"><img class="layer" src="./s5.svg" alt="Finale"><div class="vig" style="background:linear-gradient(90deg,rgba(4,5,7,.58) 0%,rgba(4,5,7,.28) 45%,rgba(4,5,7,.9) 100%)"></div>
+  <section class="track" id="t1" style="--p:0.08"><div class="stage"><img class="layer raw-fx" src="./s2.jpg" alt="Before"><img class="layer after" src="./s2.jpg" alt="After"><div class="beam"></div><div class="vig"></div><div class="hud"><div class="kicker">Balitikuri, Howrah • Luxury Detailing Bay</div><h1 class="big" id="h1">BRING IT DIRTY.</h1><div class="cue" id="c1">↓ Scroll To Reveal</div></div></div></section>
+  <section class="track" id="t2" style="--p:0.08"><div class="stage"><img class="layer raw-fx" src="./s2.jpg" alt="Macro Before"><img class="layer after" src="./s2.jpg" alt="Macro After"><div class="beam"></div><div class="vig"></div><div class="hud"><div class="kicker">Precision Craft • Close-Up</div><h2 class="big" id="h2">LOOK CLOSER.</h2><div class="cue" id="c2">↓ Scroll To Inspect</div></div></div></section>
+  <section class="finale" id="book"><img class="layer " src="./s5.jpg" alt="Finale"><div class="vig" style="background:linear-gradient(90deg,rgba(4,5,7,.58) 0%,rgba(4,5,7,.28) 45%,rgba(4,5,7,.9) 100%)"></div>
     <div class="fwrap"><div><div class="kicker">Balitikuri, Howrah</div><h2 class="big">KEYS BACK. JAW DROPS.</h2><p style="color:#d6dce8;font-size:14px;max-width:440px;margin-top:10px">Lock your detailing bay slot in 15 seconds with instant WhatsApp confirmation.</p><div style="margin-top:14px"><a href="tel:+916292070697" class="pill">Call Directly</a></div></div>
     <div class="glass"><div id="bForm"><div class="kicker" style="margin-bottom:4px">Instant Booking &amp; Quote</div><div class="chips" id="catChips"></div><div id="pkgList"></div>
     <div class="g2"><input id="bName" placeholder="Your Name"><input id="bPhone" placeholder="Phone / WhatsApp"></div>
@@ -55,7 +57,7 @@
     <div id="admData" style="display:none;overflow:auto"><div id="admNote" style="color:#9ea6b5;font-size:11px;margin-top:6px"></div><table><thead><tr><th>Buyer</th><th>Details</th><th>Package</th><th>INR</th><th>Status</th></tr></thead><tbody id="lRows"></tbody></table></div></div></div>
   <script>
     const CFG={"brand": "Drive & Shine", "slug": "drive-shine", "phone": "916292070697", "pin": "2026", "crm": "", "h1": ["BRING IT DIRTY.", "SCROLL TO WASH IT.", "MIRROR CLEAN."], "h2": ["LOOK CLOSER.", "SWIRLS OUT. GLASS ON.", "9H CERAMIC SHIELD."], "categories": ["Hatchback", "Sedan", "SUV / 4x4", "Superbike"], "packages": [{"n": "3-Step Paint Correction", "p": 2499, "s": "Swirl & haze removal + mirror polish"}, {"n": "9H Ceramic Glass Shield", "p": 4999, "s": "Hydrophobic 3-yr gloss protection"}, {"n": "Full Cabin + Exterior Spa", "p": 1499, "s": "Deep vacuum, steam & foam detail"}]}, $=id=>document.getElementById(id), KEY="sf_auto_leads_"+CFG.slug;
-    const tracks=[{el:$("t1"),h:$("h1"),c:$("c1"),t3:CFG.h1,cur:.06,t:.06},{el:$("t2"),h:$("h2"),c:$("c2"),t3:CFG.h2,cur:.06,t:.06}];
+    const tracks=[{el:$("t1"),h:$("h1"),c:$("c1"),t3:CFG.h1,cur:.08,t:.08},{el:$("t2"),h:$("h2"),c:$("c2"),t3:CFG.h2,cur:.08,t:.08}];
     function onScroll(){tracks.forEach(x=>{const r=x.el.getBoundingClientRect(),sp=Math.max(1,r.height-innerHeight);x.t=Math.max(.04,Math.min(1,(-r.top)/sp));});}
     addEventListener("scroll",onScroll,{passive:true}); onScroll();
     (function loop(){tracks.forEach(x=>{x.cur+=(x.t-x.cur)*.14;x.el.style.setProperty("--p",x.cur.toFixed(4));if(x.cur<.28){x.h.textContent=x.t3[0];x.c.textContent="↓ Keep Scrolling";}else if(x.cur<.82){x.h.textContent=x.t3[1];x.c.textContent=Math.round(x.cur*100)+"% Transformed";}else{x.h.textContent=x.t3[2];x.c.textContent="Next Stage ↓";}});requestAnimationFrame(loop);})();
@@ -79,7 +81,7 @@
     $("pinGo").onclick=async()=>{
       const pin=$("pinIn").value.trim(); if(pin!==CFG.pin){$("pinErr").textContent="Wrong PIN";return;}
       $("pinBox").style.display="none"; $("admData").style.display="block"; leads=JSON.parse(localStorage.getItem(KEY)||"[]");
-      $("admNote").textContent=CFG.crm?"Syncing Google Sheet CRM...":"Local CRM Active (Connect crm/Code.gs URL for Cloud Sync)"; drawLeads();
+      $("admNote").textContent=CFG.crm?"Syncing Google Sheet CRM...":"Local CRM Active"; drawLeads();
       if(CFG.crm){try{const r=await fetch(CFG.crm,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"getLeads",payload:{pin}}),redirect:"follow"});const j=await r.json();if(j.ok&&j.leads){leads=j.leads;$("admNote").textContent=`Google Sheet Synced (${leads.length} leads)`;drawLeads();}}catch{}}
     };
   </script>

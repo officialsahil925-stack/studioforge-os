@@ -3,6 +3,12 @@
   "s1": "s1.svg",
   "s4": "s4.svg",
   "s3": "s3.svg",
-  "s5": "s5.svg",
-  "camera_locked": false
+  "s5": "s5.jpg",
+  "providers": {
+    "s2": "pollinations",
+    "s1": "svg",
+    "s4": "svg",
+    "s3": "svg",
+    "s5": "pollinations"
+  }
 }
