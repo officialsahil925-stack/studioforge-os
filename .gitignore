@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+*.env
+.env.*
+*-studioforge-backup.json
+*-index.html
+node_modules/
