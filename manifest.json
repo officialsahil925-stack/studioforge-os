@@ -1,20 +1,12 @@
 {
   "id": "./",
-  "name": "StudioForge OS — Obsidian Pro Studio",
+  "name": "StudioForge OS 2.0 — Cinematic Studio",
   "short_name": "StudioForge",
-  "description": "Mobile-first B2B flagship website studio, media vault, and lead CRM builder.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#06080c",
   "theme_color": "#06080c",
   "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }
