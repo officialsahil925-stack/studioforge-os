@@ -9,76 +9,78 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
     :root{
-      --bg:#06080c;--surface:#0d1118;--elev:#131924;--line:rgba(255,255,255,.09);
-      --line-hi:rgba(212,175,106,.38);--ink:#f4f6fa;--muted:#8d98ad;--acc:#d4af6a;
+      --bg:#06080c;--surface:#0d1118;--elev:#141b27;--line:rgba(255,255,255,.1);
+      --line-hi:rgba(212,175,106,.42);--ink:#f4f6fa;--muted:#93a0b6;--acc:#d4af6a;
       --ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--r:16px
     }
     *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-    html,body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;min-height:100svh}
-    body{padding:62px 0 82px;line-height:1.45}
-    .topbar{position:fixed;top:0;left:0;right:0;z-index:30;height:56px;background:rgba(6,8,12,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px}
-    .brand-id{display:flex;align-items:center;gap:10px;min-width:0}
-    .brand-mark{width:30px;height:30px;border-radius:9px;border:1px solid var(--line-hi);background:linear-gradient(145deg,#171d29,#090c12);color:var(--acc);display:grid;place-items:center;font-weight:900;font-size:13px;flex-shrink:0}
+    html,body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;min-height:100vh;min-height:100svh}
+    body{padding:calc(62px + env(safe-area-inset-top)) 0 calc(112px + env(safe-area-inset-bottom));line-height:1.45}
+    .topbar{position:fixed;top:0;left:0;right:0;z-index:30;min-height:56px;padding:env(safe-area-inset-top) 14px 0;background:rgba(6,8,12,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .brand-id{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 0}
+    .brand-mark{width:32px;height:32px;border-radius:9px;border:1px solid var(--line-hi);background:linear-gradient(145deg,#182030,#090c12);color:var(--acc);display:grid;place-items:center;font-weight:900;font-size:13px;flex-shrink:0}
     .brand-meta{min-width:0}.brand-title{font-weight:800;font-size:13px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .brand-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+    .brand-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid var(--line);white-space:nowrap}
-    .pill.ok{background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.35)}
+    .pill.ok{background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.38)}
     .pill.warn{background:rgba(212,175,106,.14);color:var(--acc);border-color:var(--line-hi)}
-    #view{max-width:780px;margin:0 auto;padding:12px}
+    #view{max-width:820px;margin:0 auto;padding:12px}
     .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
     .subcard{background:var(--elev);border:1px solid var(--line);border-radius:12px;padding:11px;margin-top:10px;display:grid;gap:8px}
     .eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:8px;display:block}
     .muted{font-size:12px;color:var(--muted);line-height:1.45}.gold{color:var(--acc)}.mt{margin-top:10px}.mb{margin-bottom:10px}
-    .row{display:flex;align-items:center;justify-content:space-between;gap:8px}.wrap-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-    .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-    .stack{display:grid;gap:8px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.wrap-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stack{display:grid;gap:8px}
     label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:8px}
-    input,select,textarea{width:100%;margin-top:4px;min-height:44px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#070a10;color:var(--ink);font:inherit;font-size:13px}
-    textarea{min-height:66px;resize:vertical}
-    input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none}
-    .btn:active{transform:scale(.98)}.btn-p{background:var(--acc);color:#06080c;border-color:var(--acc)}
-    .btn-d{border-color:rgba(239,68,68,.35);color:#fca5a5;background:rgba(239,68,68,.08)}.full{width:100%}
-    .mini{min-height:32px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer}
-    .chip{min-height:38px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+    input,select,textarea{width:100%;margin-top:4px;min-height:44px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#070a10;color:var(--ink);font:inherit;font-size:14px;scroll-margin-bottom:120px}
+    textarea{min-height:70px;resize:vertical}
+    input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+    .btn:active{transform:scale(.98)}.btn:disabled{opacity:.55;cursor:not-allowed}
+    .btn-p{background:var(--acc);color:#06080c;border-color:var(--acc)}
+    .btn-d{border-color:rgba(239,68,68,.4);color:#fca5a5;background:rgba(239,68,68,.1)}.full{width:100%}
+    .mini{min-height:36px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .chip{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
     .chip.on{background:var(--acc);color:#06080c;border-color:var(--acc)}
-    .swatch{width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer}.swatch.on{border-color:#fff;transform:scale(1.1)}
+    .swatch{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}.swatch.on{border-color:#fff;transform:scale(1.1)}
     .slot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .slot{background:#070a10;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-    .slot-head{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-bottom:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
-    .slot-img{width:100%;height:96px;object-fit:cover;display:block;background:#040508}.slot-img.contain{object-fit:contain;padding:6px}
-    .slot-empty{height:96px;display:grid;place-items:center;text-align:center;padding:8px;font-size:11px;color:var(--muted)}
-    .slot-foot{display:flex;border-top:1px solid var(--line)}.slot-foot label,.slot-foot button{flex:1;margin:0;min-height:34px;border:0;background:transparent;color:var(--ink);font-size:10px;font-weight:700;display:grid;place-items:center;cursor:pointer}
+    .slot-head{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;border-bottom:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+    .slot-img{width:100%;height:98px;object-fit:cover;display:block;background:#040508}.slot-img.contain{object-fit:contain;padding:6px}
+    .slot-empty{height:98px;display:grid;place-items:center;text-align:center;padding:8px;font-size:11px;color:var(--muted)}
+    .slot-foot{display:flex;border-top:1px solid var(--line)}.slot-foot label,.slot-foot button{flex:1;margin:0;min-height:38px;border:0;background:transparent;color:var(--ink);font-size:11px;font-weight:700;display:grid;place-items:center;cursor:pointer}
     .slot-foot button{border-left:1px solid var(--line);color:#fca5a5}
-    .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}
+    .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
     .gcard{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#070a10}
-    .gcard img{width:100%;height:88px;object-fit:cover;display:block}
+    .gcard img{width:100%;height:90px;object-fit:cover;display:block}
     .gact{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-    .gact button{min-height:30px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:10px;font-weight:700;cursor:pointer}
-    .prompt-box{background:#070a10;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:11px;color:#d6dce8;line-height:1.45}
+    .gact button{min-height:34px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:10px;font-weight:700;cursor:pointer}
+    .prompt-box{background:#070a10;border:1px solid var(--line);border-radius:11px;padding:10px;font-size:12px;color:#d6dce8;line-height:1.45}
     .frame-wrap{background:#020306;border-radius:14px;padding:8px;border:1px solid var(--line);overflow:hidden}
     .frame{width:100%;height:64svh;border:0;border-radius:10px;background:#050608;display:block;margin:0 auto}.frame.mobile{max-width:390px}
-    .qrow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:12px}
+    .qrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:12px}
     .okc{color:#4ade80;font-weight:700}.badc{color:#f87171;font-weight:700}
     .prop{background:#070a10;border:1px solid var(--line);border-radius:11px;padding:11px;font-size:11px;line-height:1.5;white-space:pre-wrap;color:#dbe2ee;max-height:240px;overflow:auto}
-    .chk-line{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:6px 0}
-    .chk-line input{width:18px;height:18px;min-height:18px;margin:0}
-    .bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;height:68px;background:rgba(6,8,12,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px env(safe-area-inset-bottom)}
-    .bnav button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:11px;cursor:pointer}
-    .bnav button.on{color:var(--acc);background:rgba(212,175,106,.12)}
+    .chk-line{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:8px 0;cursor:pointer}
+    .chk-line input{width:20px;height:20px;min-height:20px;margin:0;flex-shrink:0}
+    .notice{padding:10px 12px;border-radius:11px;border:1px solid var(--line-hi);background:rgba(212,175,106,.08);font-size:11px;color:#e6d5b2;line-height:1.45}
+    .bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;min-height:68px;background:rgba(6,8,12,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    .bnav button{min-height:48px;border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:11px;cursor:pointer}
+    .bnav button.on{color:var(--acc);background:rgba(212,175,106,.13)}
     .modal{position:fixed;inset:0;z-index:60;background:rgba(2,4,7,.92);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:14px}.modal.on{display:flex}
     .modal.fullm{padding:0;background:#000}.modal.fullm iframe{width:100%;height:100%;border:0}
-    .mclose{position:fixed;top:12px;right:12px;z-index:65;min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--acc);background:rgba(6,8,12,.92);color:var(--acc);font-size:12px;font-weight:800;cursor:pointer}
-    .mbox{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
-    #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;background:var(--acc);color:#06080c;padding:10px 16px;border-radius:999px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s;z-index:80;max-width:92vw;text-align:center}
+    .mclose{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:65;min-height:42px;padding:8px 15px;border-radius:999px;border:1px solid var(--acc);background:rgba(6,8,12,.92);color:var(--acc);font-size:12px;font-weight:800;cursor:pointer}
+    .mbox{width:100%;max-width:440px;max-height:85svh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+    #toast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;background:var(--acc);color:#06080c;padding:10px 16px;border-radius:999px;font-size:12px;font-weight:800;transition:transform .2s,opacity .2s;z-index:80;max-width:92vw;text-align:center}
     #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(max-width:380px){.g2,.slot-grid{grid-template-columns:1fr}.bnav button{font-size:10px}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-id">
-      <div class="brand-mark">SF</div>
+      <div class="brand-mark" aria-hidden="true">SF</div>
       <div class="brand-meta">
         <div id="hdrBrand" class="brand-title">StudioForge OS</div>
         <div id="hdrArch" class="brand-sub">OBSIDIAN PRO STUDIO</div>
@@ -90,25 +92,25 @@
   <main id="view"></main>
 
   <nav class="bnav" aria-label="Primary Navigation">
-    <button data-tab="vault" class="on"><span>Vault</span></button>
-    <button data-tab="media"><span>Media</span></button>
-    <button data-tab="studio"><span>Studio</span></button>
-    <button data-tab="preview"><span>Preview</span></button>
-    <button data-tab="ship"><span>Ship</span></button>
+    <button type="button" data-tab="vault" class="on"><span>Vault</span></button>
+    <button type="button" data-tab="media"><span>Media</span></button>
+    <button type="button" data-tab="studio"><span>Studio</span></button>
+    <button type="button" data-tab="preview"><span>Preview</span></button>
+    <button type="button" data-tab="ship"><span>Ship</span></button>
   </nav>
 
-  <div id="demoModal" class="modal fullm" role="dialog" aria-modal="true">
-    <button id="closeDemo" class="mclose">✕ Exit Demo</button>
+  <div id="demoModal" class="modal fullm" role="dialog" aria-modal="true" aria-label="Client Presentation Mode">
+    <button type="button" id="closeDemo" class="mclose">✕ Exit Demo</button>
     <iframe id="demoFrame" title="Client Presentation Preview" sandbox="allow-scripts allow-popups allow-modals allow-same-origin"></iframe>
   </div>
 
-  <div id="cfmModal" class="modal" role="dialog" aria-modal="true">
+  <div id="cfmModal" class="modal" role="dialog" aria-modal="true" aria-label="Confirm Action">
     <div class="mbox">
       <span class="eyebrow">Confirm Action</span>
       <p id="cfmMsg" class="muted" style="color:var(--ink);font-size:13px"></p>
       <div class="g2 mt">
-        <button id="cfmNo" class="btn full">Cancel</button>
-        <button id="cfmYes" class="btn btn-d full">Confirm</button>
+        <button type="button" id="cfmNo" class="btn full">Cancel</button>
+        <button type="button" id="cfmYes" class="btn btn-d full">Confirm</button>
       </div>
     </div>
   </div>
@@ -119,22 +121,85 @@
   (() => {
     "use strict";
 
-    /* ==================== MODULE 1: UTILITIES & PRESETS ==================== */
+    /* ==================== MODULE 1: VALIDATORS, CRYPTO & PRESETS ==================== */
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const jSafe = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
     const slugify = (s) => String(s || "client").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("client-" + Date.now().toString().slice(-4));
+    const safeHex = (c) => /^#[0-9a-fA-F]{6}$/.test(String(c || "").trim()) ? String(c).trim() : "#d4af6a";
+    const isValidCrmUrl = (u) => /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(\?[^\s]*)?$/.test(String(u || "").trim());
+    const isSafeRasterDataUrl = (s) => typeof s === "string" && s.length < 3_500_000 && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s);
     const normPhone = (p) => { const d = String(p || "").replace(/\D+/g, ""); return d.length >= 12 && d.startsWith("91") ? d : ("91" + d.slice(-10)); };
+    const clampHour = (v, fb) => { const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= 23 ? Math.floor(n) : fb; };
     const emptyMedia = () => ({ logo: "", s1: "", s2: "", s3: "", s4: "", s5: "", gallery: [] });
 
+    async function sha256Hex(str) {
+      if (!globalThis.crypto?.subtle) return "";
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function sanitizeMedia(raw) {
+      const m = emptyMedia();
+      if (!raw || typeof raw !== "object") return m;
+      for (const k of ["logo", "s1", "s2", "s3", "s4", "s5"]) {
+        if (isSafeRasterDataUrl(raw[k])) m[k] = raw[k];
+      }
+      if (Array.isArray(raw.gallery)) {
+        m.gallery = raw.gallery.filter(isSafeRasterDataUrl).slice(0, 8);
+      }
+      return m;
+    }
+
+    function sanitizeProject(raw) {
+      const id = slugify(raw?.id || raw?.name);
+      const arch = ["cinema", "industrial", "editorial"].includes(raw?.arch) ? raw.arch : "cinema";
+      const items = Array.isArray(raw?.items) ? raw.items.slice(0, 12).map((x) => ({
+        name: String(x?.name || "Package").slice(0, 80),
+        spec: String(x?.spec || "").slice(0, 60),
+        unit: String(x?.unit || "Unit").slice(0, 30),
+        price: Math.max(0, Number(x?.price) || 0),
+        moq: Math.max(1, Math.floor(Number(x?.moq) || 1)),
+        desc: String(x?.desc || "").slice(0, 180)
+      })) : [];
+      const faqs = Array.isArray(raw?.faqs) ? raw.faqs.slice(0, 10).map((f) => ({
+        q: String(f?.q || "Question").slice(0, 160),
+        a: String(f?.a || "Answer").slice(0, 400)
+      })) : [];
+      return {
+        id, name: String(raw?.name || "Client").slice(0, 80),
+        tagline: String(raw?.tagline || "Flagship Commercial Experience").slice(0, 140),
+        niche: String(raw?.niche || "Commercial Brand").slice(0, 100),
+        arch, accent: safeHex(raw?.accent),
+        phone: String(raw?.phone || "910000000000").replace(/[^\d+]/g, "").slice(0, 15),
+        address: String(raw?.address || "").slice(0, 180),
+        hours: String(raw?.hours || "Mon–Sat • 10:00 AM – 8:00 PM IST").slice(0, 80),
+        openH: clampHour(raw?.openH, 10), closeH: clampHour(raw?.closeH, 20),
+        domain: String(raw?.domain || "").replace(/[^a-zA-Z0-9.-]/g, "").slice(0, 80),
+        delivery: String(raw?.delivery || "").slice(0, 140),
+        adminPin: String(raw?.adminPin || "").replace(/\s+/g, "").slice(0, 24),
+        crmUrl: isValidCrmUrl(raw?.crmUrl) ? String(raw.crmUrl).trim() : "",
+        dealTotal: Math.max(0, Number(raw?.dealTotal) || 100000),
+        dealAdvance: Math.max(0, Number(raw?.dealAdvance) || 35000),
+        h1: Array.isArray(raw?.h1) && raw.h1.length ? raw.h1.slice(0, 3).map((s) => String(s).slice(0, 60)) : ["BEFORE CRAFT.", "SCROLL TO TRANSFORM.", "SIGNATURE FINISH."],
+        h2: Array.isArray(raw?.h2) && raw.h2.length ? raw.h2.slice(0, 3).map((s) => String(s).slice(0, 60)) : ["LOOK CLOSER.", "EVERY DETAIL REFINED.", "BUILT TO IMPRESS."],
+        finaleTitle: String(raw?.finaleTitle || "READY TODAY.").slice(0, 80),
+        finaleSub: String(raw?.finaleSub || "").slice(0, 220),
+        categories: Array.isArray(raw?.categories) ? raw.categories.slice(0, 6).map((s) => String(s).slice(0, 40)) : ["Standard", "Premium"],
+        badges: Array.isArray(raw?.badges) ? raw.badges.slice(0, 8).map((s) => String(s).slice(0, 45)) : [],
+        items: items.length ? items : [{ name: "Signature Package", spec: "Standard", unit: "Unit", price: 2499, moq: 1, desc: "Primary commercial package." }],
+        faqs
+      };
+    }
+
     const PRESETS = {
-      "drive-shine": {
+      "drive-shine": sanitizeProject({
         id: "drive-shine", name: "Drive & Shine", tagline: "Liquid Mirror Car & Bike Detailing Studio",
         niche: "Luxury Car & Bike Detailing Studio", arch: "cinema", accent: "#d4af6a",
         phone: "916292070697", address: "Balitikuri, Bankra, Howrah, West Bengal",
         hours: "Mon–Sun • 9:00 AM – 8:00 PM IST", openH: 9, closeH: 20,
         domain: "driveandshine.studio", delivery: "Express 90–180 Min Studio Turnaround • Balitikuri Bay",
-        adminPin: "2026", crmUrl: "", dealTotal: 75000, dealAdvance: 25000,
+        adminPin: "", crmUrl: "", dealTotal: 75000, dealAdvance: 25000,
         h1: ["BRING IT DIRTY.", "SCROLL TO WASH IT.", "MIRROR CLEAN."],
         h2: ["LOOK CLOSER.", "SWIRLS OUT. GLASS ON.", "9H CERAMIC SHIELD."],
         finaleTitle: "KEYS BACK. JAW DROPS.",
@@ -151,14 +216,14 @@
           { q: "How long does paint correction or ceramic coating take?", a: "Paint correction takes 3–4 hours; 9H ceramic curing slots run 6–8 hours by appointment in Balitikuri." },
           { q: "Do you handle both cars and motorcycles?", a: "Yes — hatchbacks, sedans, SUVs, cruisers, and superbikes are all serviced in-bay." }
         ]
-      },
-      "aft-wire": {
+      }),
+      "aft-wire": sanitizeProject({
         id: "aft-wire", name: "AFT WIRE", tagline: "Precision Industrial & Building Wire Supply",
         niche: "Industrial Wire & Cable Manufacturer", arch: "industrial", accent: "#d4af6a",
         phone: "918910684070", address: "36, Ganga Ram Bairagi Ln, Tikiapara, Howrah 711101",
         hours: "Mon–Sat • 10:00 AM – 8:00 PM IST", openH: 10, closeH: 20,
         domain: "aftwire.in", delivery: "Same-day Howrah/Kolkata • 24–48 hr West Bengal Dispatch",
-        adminPin: "2026", crmUrl: "", dealTotal: 150000, dealAdvance: 50000,
+        adminPin: "", crmUrl: "", dealTotal: 150000, dealAdvance: 50000,
         h1: ["RAW POWER.", "PRECISION ENGINEERED.", "BUILT FOR LOAD."],
         h2: ["PURE COPPER CORE.", "ZERO COMPROMISE.", "TESTED TO LAST."],
         finaleTitle: "DIRECT FROM FLOOR. READY TO DISPATCH.",
@@ -175,14 +240,14 @@
           { q: "How do contractors get today's live copper bulk rate?", a: "Choose your wire line and coil/drum count below to send a structured WhatsApp quote or call 089106 84070." },
           { q: "Can dealers inspect samples at the Tikiapara godown?", a: "Yes — switch inquiry mode to Sample Kit or Godown Visit to reserve a same-day inspection slot." }
         ]
-      },
-      "packnova": {
+      }),
+      "packnova": sanitizeProject({
         id: "packnova", name: "Packnova", tagline: "B2B Jewellery Packaging Engineering & Manufacturing",
         niche: "Luxury B2B Jewellery Packaging Manufacturer", arch: "editorial", accent: "#b58b43",
-        phone: "919000000000", address: "Kolkata, West Bengal, India",
+        phone: "910000000000", address: "Kolkata, West Bengal, India",
         hours: "Mon–Sat • 10:00 AM – 7:00 PM IST", openH: 10, closeH: 19,
         domain: "packnovapackaging.com", delivery: "Pan-India & Export Dispatch • Custom Sample Prototyping",
-        adminPin: "2026", crmUrl: "", dealTotal: 120000, dealAdvance: 40000,
+        adminPin: "", crmUrl: "", dealTotal: 120000, dealAdvance: 40000,
         h1: ["RAW BOARD.", "TAILORED CRAFT.", "UNBOXING LUXURY."],
         h2: ["FOIL & SUEDE.", "MICRO-PRECISION.", "SIGNATURE FINISH."],
         finaleTitle: "ENGINEERED FOR JEWELLERY HOUSES.",
@@ -197,20 +262,17 @@
         faqs: [
           { q: "Can brands test physical packaging prototypes before bulk MOQ?", a: "Yes — select Sample Prototype mode to order custom-branded test units directly from our Kolkata unit." }
         ]
-      }
+      })
     };
 
     function createClientProject(name, niche, phone, address, arch) {
-      const slug = slugify(name);
-      return {
-        id: slug, name: name.trim(), tagline: `Flagship ${niche || "Business"} Experience`,
+      return sanitizeProject({
+        id: slugify(name), name: name.trim(), tagline: `Flagship ${niche || "Business"} Experience`,
         niche: niche || "Local Commercial Brand", arch: arch || "cinema", accent: "#d4af6a",
         phone: phone || "910000000000", address: address || "Kolkata / Howrah, West Bengal",
         hours: "Mon–Sat • 10:00 AM – 8:00 PM IST", openH: 10, closeH: 20,
-        domain: `${slug}.in`, delivery: "Verified Local & B2B Turnaround",
-        adminPin: "2026", crmUrl: "", dealTotal: 100000, dealAdvance: 35000,
-        h1: ["BEFORE CRAFT.", "SCROLL TO TRANSFORM.", "SIGNATURE FINISH."],
-        h2: ["LOOK CLOSER.", "EVERY DETAIL REFINED.", "BUILT TO IMPRESS."],
+        domain: `${slugify(name)}.in`, delivery: "Verified Local & B2B Turnaround",
+        adminPin: "", crmUrl: "", dealTotal: 100000, dealAdvance: 35000,
         finaleTitle: "READY WHEN YOU ARE.",
         finaleSub: `Book your consultation or direct order with ${name.trim()} in 15 seconds.`,
         categories: ["Standard", "Premium", "Custom Bulk", "Priority Slot"],
@@ -220,13 +282,11 @@
           { name: "Executive Custom Tier", spec: "Bespoke Spec", unit: "Order", price: 9999, moq: 1, desc: "Tailored specification for priority accounts." },
           { name: "Starter Express Package", spec: "Fast Turnaround", unit: "Order", price: 1999, moq: 1, desc: "Essential entry package with transparent pricing." }
         ],
-        faqs: [
-          { q: "How quickly do you confirm bookings or quotes?", a: "Submit your requirement below to receive immediate WhatsApp confirmation." }
-        ]
-      };
+        faqs: [{ q: "How quickly do you confirm bookings or quotes?", a: "Submit your requirement below to receive immediate WhatsApp confirmation." }]
+      });
     }
 
-    /* ==================== MODULE 2: INDEXEDDB ISOLATED STORAGE ==================== */
+    /* ==================== MODULE 2: INDEXEDDB + NON-DESTRUCTIVE V1 MIGRATION ==================== */
     const DB_NAME = "StudioForgeProDB", DB_VER = 2, META_MIRROR = "sf_meta_mirror_v2";
     let dbPromise = null;
     function getDB() {
@@ -266,37 +326,72 @@
         tx.oncomplete = () => res(true); tx.onerror = () => rej(tx.error);
       });
     }
+    async function tryMigrateV1() {
+      try {
+        const legacy = await new Promise((res) => {
+          const req = indexedDB.open("StudioForgeVaultDB", 1);
+          req.onupgradeneeded = () => { req.transaction.abort(); res(null); };
+          req.onerror = () => res(null);
+          req.onsuccess = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains("projects")) { db.close(); return res(null); }
+            const tx = db.transaction("projects", "readonly"), g = tx.objectStore("projects").get("vault_v1");
+            g.onsuccess = () => { db.close(); res(g.result || null); };
+            g.onerror = () => { db.close(); res(null); };
+          };
+        });
+        if (!legacy?.projects) return null;
+        const migrated = { activeId: legacy.activeId || "drive-shine", projects: {} };
+        for (const [k, rawP] of Object.entries(legacy.projects)) {
+          const sp = sanitizeProject(rawP);
+          migrated.projects[sp.id] = sp;
+          if (rawP?.media) {
+            const lm = sanitizeMedia({ logo: rawP.media.logo, s2: rawP.media.hero, gallery: rawP.media.gallery });
+            await idbPut("media", sp.id, lm).catch(() => {});
+          }
+        }
+        if (!migrated.projects[migrated.activeId]) migrated.activeId = Object.keys(migrated.projects)[0];
+        return Object.keys(migrated.projects).length ? migrated : null;
+      } catch { return null; }
+    }
 
-    /* ==================== MODULE 3: SEQUENTIAL RAM-SAFE MEDIA ENGINE ==================== */
+    /* ==================== MODULE 3: HARDENED SEQUENTIAL RASTER MEDIA ENGINE ==================== */
+    const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
+    const MAX_FILE_BYTES = 15 * 1024 * 1024;
+    const MAX_PIXELS = 25_000_000;
+
     function compressFile(file, maxW = 1280, preserveAlpha = false) {
       return new Promise((resolve, reject) => {
+        if (!ALLOWED_MIME.has(file.type)) return reject(new Error("Only JPG, PNG, or WebP allowed (SVG blocked for security)."));
+        if (file.size > MAX_FILE_BYTES) return reject(new Error("File exceeds 15 MB mobile safety limit."));
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => {
           URL.revokeObjectURL(url);
-          const scale = Math.min(1, maxW / (img.naturalWidth || maxW));
-          const w = Math.max(1, Math.round(img.naturalWidth * scale));
-          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const nw = img.naturalWidth || 0, nh = img.naturalHeight || 0;
+          if (!nw || !nh || nw * nh > MAX_PIXELS) return reject(new Error("Image resolution exceeds 25 MP RAM cap."));
+          const scale = Math.min(1, maxW / nw);
+          const w = Math.max(1, Math.round(nw * scale)), h = Math.max(1, Math.round(nh * scale));
           const c = document.createElement("canvas");
           c.width = w; c.height = h;
           const ctx = c.getContext("2d");
+          if (!ctx) { c.width = 0; c.height = 0; return reject(new Error("Canvas unavailable.")); }
           ctx.drawImage(img, 0, 0, w, h);
           let out = c.toDataURL("image/webp", preserveAlpha ? 0.88 : 0.78);
-          if (!out.startsWith("data:image/webp")) {
-            out = c.toDataURL(preserveAlpha ? "image/png" : "image/jpeg", 0.8);
-          }
+          if (!out.startsWith("data:image/webp")) out = c.toDataURL(preserveAlpha ? "image/png" : "image/jpeg", 0.8);
           c.width = 0; c.height = 0;
+          if (!isSafeRasterDataUrl(out)) return reject(new Error("Encoded image exceeds 3.5 MB safety limit."));
           resolve({ src: out, kb: Math.round((out.length * 0.75) / 1024) });
         };
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Invalid image")); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Corrupt or unsupported image file.")); };
         img.src = url;
       });
     }
 
     async function bulkCompressAndSlot(fileList, currentMedia, onProgress) {
-      const m = { ...emptyMedia(), ...(currentMedia || {}), gallery: [...(currentMedia?.gallery || [])] };
-      const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/")).slice(0, 12);
-      let added = 0;
+      const m = sanitizeMedia(currentMedia);
+      const files = Array.from(fileList || []).slice(0, 12);
+      let added = 0, skipped = 0;
       for (let i = 0; i < files.length; i++) {
         const f = files[i], n = f.name.toLowerCase();
         if (onProgress) onProgress(`Compressing ${i + 1}/${files.length}...`);
@@ -311,36 +406,41 @@
           for (const k of ["s2", "s1", "s4", "s3", "s5"]) { if (!m[k]) { target = k; break; } }
           if (!target) target = "gallery";
         }
-        const maxW = target === "logo" ? 520 : (target === "gallery" ? 900 : 1280);
-        const { src } = await compressFile(f, maxW, target === "logo");
-        if (target === "gallery") {
-          m.gallery.push(src);
-        } else {
-          if (m[target]) m.gallery.push(m[target]);
-          m[target] = src;
-        }
-        added++;
+        try {
+          const maxW = target === "logo" ? 520 : (target === "gallery" ? 900 : 1280);
+          const { src } = await compressFile(f, maxW, target === "logo");
+          if (target === "gallery") m.gallery.push(src);
+          else { if (m[target]) m.gallery.push(m[target]); m[target] = src; }
+          added++;
+        } catch { skipped++; }
       }
       m.gallery = m.gallery.slice(0, 8);
-      return { media: m, added };
+      return { media: m, added, skipped };
+    }
+
+    function mediaSizeKb(m) {
+      let chars = 0;
+      for (const k of ["logo", "s1", "s2", "s3", "s4", "s5"]) chars += (m[k] || "").length;
+      for (const g of (m.gallery || [])) chars += g.length;
+      return Math.round((chars * 0.75) / 1024);
     }
 
     /* ==================== MODULE 4: 5-SHOT CAMERA-LOCKED AI PROMPT DIRECTOR ==================== */
     function buildPromptPack(p) {
-      const n = (p.niche || "").toLowerCase(), loc = p.location || p.address || "India";
+      const n = (p.niche || "").toLowerCase(), loc = p.address || "India";
       if (/car|bike|detail|auto|ceramic|wash/.test(n)) {
         return [
-          { slot: "S2 • Base Clean Hero", text: `Three-quarter front-left 50mm DSLR studio photograph of a modern obsidian jet-black luxury SUV parked centered inside a dark matte automotive detailing bay (${loc}), flawless mirror-gloss 9H ceramic paint reflecting overhead linear white LED light bars, spotless black alloy wheels, clean dark concrete floor, blank matte black license plate, 16:9 widescreen, zero text, zero watermark.` },
-          { slot: "S1 • Camera-Locked Dirty Edit", text: `Maintaining the exact same black SUV, exact camera angle, bay walls, and overhead LED light bars from Shot S2: heavily coat the entire vehicle body, hood, doors, windshield edges, wheel arches, and tires with realistic dried brown mud splatters, road grime, dust haze, and dusty floor tracks, 16:9 widescreen, zero text.` },
+          { slot: "S2 • Base Clean Hero", text: `Three-quarter front-left 50mm DSLR studio photograph of a modern obsidian jet-black luxury SUV centered inside a dark matte automotive detailing bay (${loc}), flawless mirror-gloss 9H ceramic paint reflecting linear white overhead LED light bars, spotless alloy wheels, clean dark concrete floor, blank matte black license plate, 16:9 widescreen, zero text, zero watermark.` },
+          { slot: "S1 • Camera-Locked Dirty Edit", text: `Maintaining the exact same black SUV, exact camera angle, bay walls, and overhead LED light bars from Shot S2: heavily coat the body, hood, doors, windshield edges, wheel arches, and tires with realistic dried brown mud splatters, road grime, dust haze, and dusty floor tracks, 16:9 widescreen, zero text.` },
           { slot: "S4 • Macro 9H Glass Clean", text: `Extreme 85mm macro close-up of a glossy jet-black car hood contour reflecting a crisp curved white LED tube light, flawless liquid-mirror ceramic clearcoat with tiny tight spherical hydrophobic water droplets beading on the dark paint, dark minimalist detailing studio, 16:9, zero text.` },
           { slot: "S3 • Camera-Locked Macro Swirls", text: `Maintaining the exact same extreme macro black car hood contour, camera angle, and curved white LED reflection from Shot S4: remove all water droplets and cover the dark paint around the reflection with dense circular spiderweb swirl marks, fine brush scratches, and hazy dull oxidation, 16:9, zero text.` },
-          { slot: "S5 • Golden Sunset Finale", text: `Maintaining the exact same mirror-glossy jet-black SUV inside the dark detailing bay from Shot S2: open the wide industrial roller garage door behind the car revealing a warm golden-hour sunset sky pouring dramatic volumetric amber sunlight across the ceramic paint and wet dark concrete floor, darker negative space on the right third for a floating booking card, 16:9, zero text.` }
+          { slot: "S5 • Golden Sunset Finale", text: `Maintaining the exact same mirror-glossy jet-black SUV inside the dark detailing bay from Shot S2: open the wide industrial roller garage door behind the car revealing a warm golden-hour sunset sky pouring volumetric amber sunlight across the ceramic paint and dark wet floor, darker negative space on the right third for a booking drawer, 16:9, zero text.` }
         ];
       }
       if (/wire|cable|steel|factory|industrial|pipe|hardware/.test(n)) {
         return [
-          { slot: "S2 • Base Clean Hero", text: `Commercial architectural 50mm DSLR photograph of neatly stacked brand-new industrial armoured power cable drums and gleaming copper wire coils centered inside a dark obsidian industrial warehouse under crisp linear white overhead LED bars, clean concrete floor, warm bronze rim lighting, 16:9, zero text, zero logos.` },
-          { slot: "S1 • Camera-Locked Raw/Before Edit", text: `Maintaining the exact same camera angle and dark warehouse architecture from Shot S2: show raw unrefined dusty industrial spools, rough weathered cable coils, and raw copper billets on a dusty workshop floor before precision finishing, dramatic contrast, 16:9, zero text.` },
+          { slot: "S2 • Base Clean Hero", text: `Commercial architectural 50mm DSLR photograph of neatly stacked brand-new industrial armoured power cable drums and gleaming copper wire coils centered inside a dark obsidian warehouse under crisp linear white overhead LED bars, clean concrete floor, warm bronze rim lighting, 16:9, zero text, zero logos.` },
+          { slot: "S1 • Camera-Locked Raw Before", text: `Maintaining the exact same camera angle and dark warehouse architecture from Shot S2: show raw unrefined dusty industrial spools, rough weathered cable coils, and raw copper billets on a dusty workshop floor before precision finishing, dramatic contrast, 16:9, zero text.` },
           { slot: "S4 • Macro Pure Copper Core", text: `Extreme 85mm macro DSLR close-up of freshly stripped multi-strand pure gleaming electrolytic copper wire core emerging from precision matte-black flame-retardant PVC insulation under crisp white studio rim light, razor-sharp metallic clarity, 16:9, zero text.` },
           { slot: "S3 • Camera-Locked Macro Tarnished", text: `Maintaining the exact same macro cable angle and rim lighting from Shot S4: show dull oxidized weathered copper strands and rough frayed unrefined insulation before industrial grading, dark studio macro, 16:9, zero text.` },
           { slot: "S5 • Golden Dispatch Finale", text: `Maintaining the exact same gleaming stacked industrial cable drums inside the dark warehouse from Shot S2: open the wide dispatch bay shutter behind them revealing warm golden sunrise light streaming across the clean floor, darker right third for quote overlay, 16:9, zero text.` }
@@ -348,10 +448,10 @@
       }
       return [
         { slot: "S2 • Base Clean Hero", text: `Luxury commercial editorial 50mm DSLR photograph showcasing the flagship finished product/space of ${p.name} (${p.niche}) centered inside a dark obsidian minimalist architectural studio with crisp linear overhead lighting and warm gold rim accents, 16:9 widescreen, zero text, zero watermark.` },
-        { slot: "S1 • Camera-Locked Raw Before Edit", text: `Maintaining the exact same camera angle, framing, and studio architecture from Shot S2: depict the raw unfinished dusty before-state of the ${p.niche} subject prior to luxury craftsmanship, high contrast moody lighting, 16:9, zero text.` },
+        { slot: "S1 • Camera-Locked Raw Before", text: `Maintaining the exact same camera angle, framing, and studio architecture from Shot S2: depict the raw unfinished dusty before-state of the ${p.niche} subject prior to luxury craftsmanship, high contrast moody lighting, 16:9, zero text.` },
         { slot: "S4 • Macro Perfected Detail", text: `Extreme 85mm macro close-up of the finest perfected material texture, craft finish, and precision detail of ${p.niche} under sharp studio rim lighting, shallow depth of field, 16:9, zero text.` },
-        { slot: "S3 • Camera-Locked Macro Defect Edit", text: `Maintaining the exact same macro angle and lighting from Shot S4: show visible raw surface imperfections, unpolished grain, and rough unfinished edges before master finishing, 16:9, zero text.` },
-        { slot: "S5 • Golden Hour Finale", text: `Maintaining the exact same perfected ${p.niche} flagship showcase from Shot S2: warm golden-hour sunlight streaming through a wide open architectural doorway behind the subject casting glowing amber highlights, darker right third for floating booking drawer, 16:9, zero text.` }
+        { slot: "S3 • Camera-Locked Macro Defect", text: `Maintaining the exact same macro angle and lighting from Shot S4: show visible raw surface imperfections, unpolished grain, and rough unfinished edges before master finishing, 16:9, zero text.` },
+        { slot: "S5 • Golden Hour Finale", text: `Maintaining the exact same perfected ${p.niche} flagship showcase from Shot S2: warm golden-hour sunlight streaming through a wide open architectural doorway behind the subject casting glowing amber highlights, darker right third for booking drawer, 16:9, zero text.` }
       ];
     }
 
@@ -362,14 +462,14 @@
       const cinemaCount = ["s1", "s2", "s3", "s4", "s5"].filter((k) => Boolean(m[k])).length;
       const checks = [
         { label: "Real Brand Logo Uploaded", pts: 15, ok: Boolean(m.logo), fix: "Upload Logo in Media tab" },
-        { label: "Primary Hero / Clean Visual (S2)", pts: 15, ok: Boolean(m.s2), fix: "Upload Hero S2 in Media tab" },
-        { label: "Before/After Transformation Pair (S1+S2 or 2+ Slots)", pts: 15, ok: cinemaCount >= 2, fix: "Add S1/S3/S4/S5 or Bulk Import" },
-        { label: "Verified WhatsApp & Call Number", pts: 15, ok: validPhone, fix: "Set valid 10-digit WhatsApp in Vault" },
-        { label: "Full Address & Live IST Hours", pts: 10, ok: (p.address || "").length > 10 && Boolean(p.hours), fix: "Fill address & hours in Vault" },
-        { label: "3+ Priced Packages / Spec Lines", pts: 10, ok: (p.items || []).length >= 3, fix: "Keep 3+ packages in Studio tab" },
-        { label: "Trust Badges & Buyer FAQs", pts: 10, ok: (p.badges || []).length >= 2 && (p.faqs || []).length >= 1, fix: "Add badges & FAQ in Studio tab" },
-        { label: "Custom Domain Target Configured", pts: 5, ok: Boolean(p.domain && p.domain.includes(".")), fix: "Set domain in Vault tab" },
-        { label: "Google Sheet CRM URL Connected", pts: 5, ok: /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(p.crmUrl || ""), fix: "Optional: deploy Code.gs & paste URL" }
+        { label: "Primary Clean Hero (S2)", pts: 15, ok: Boolean(m.s2), fix: "Upload Hero S2 in Media tab" },
+        { label: "Before/After Pair (2+ Cinema Slots)", pts: 15, ok: cinemaCount >= 2, fix: "Add S1/S3/S4/S5 in Media tab" },
+        { label: "Verified 10-Digit WhatsApp & Call", pts: 15, ok: validPhone, fix: "Enter valid phone in Vault tab" },
+        { label: "Full Address & IST Hours", pts: 10, ok: (p.address || "").length > 10 && Boolean(p.hours), fix: "Fill address & hours in Vault" },
+        { label: "3+ Priced Packages / Spec Lines", pts: 10, ok: (p.items || []).length >= 3, fix: "Keep 3+ items in Studio tab" },
+        { label: "Trust Badges & Buyer FAQs", pts: 10, ok: (p.badges || []).length >= 2 && (p.faqs || []).length >= 1, fix: "Add badges & FAQ in Studio" },
+        { label: "Custom Domain Target Set", pts: 5, ok: Boolean(p.domain && p.domain.includes(".")), fix: "Set domain in Vault tab" },
+        { label: "Google Apps Script CRM URL Verified", pts: 5, ok: isValidCrmUrl(p.crmUrl), fix: "Optional: deploy Code.gs & paste URL" }
       ];
       const score = checks.reduce((s, c) => s + (c.ok ? c.pts : 0), 0);
       return { score, checks, ready: score >= 85 };
@@ -427,7 +527,7 @@
       const api = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
       const headers = { Authorization: `Bearer ${cfg.token}`, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
       let sha;
-      const head = await fetch(`${api}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
+      const head = await fetch(`${api}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: "no-store" });
       if (head.ok) sha = (await head.json()).sha;
       else if (head.status !== 404) throw new Error(`GitHub check failed (HTTP ${head.status})`);
       const body = { message: `feat(studioforge): publish ${p.name}`, content: toBase64Utf8(htmlStr), branch: cfg.branch };
@@ -437,50 +537,61 @@
       return { path, liveUrl: `https://${cfg.owner}.github.io/${cfg.repo}/clients/${slug}/` };
     }
 
-    /* ==================== MODULE 6: 3 DISTINCT PRODUCTION WEBSITE RENDERERS ==================== */
+    /* ==================== MODULE 6: 3 HARDENED WEBSITE RENDERERS ==================== */
     function svgFallbackUri(title, accent, light = false) {
       const safe = esc(String(title || "STUDIO").toUpperCase());
       const bg = light ? "#f3f1ec" : "#050608", fg = light ? "#15161a" : "#ffffff";
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="${esc(accent)}" stop-opacity=".28"/><stop offset="100%" stop-color="${bg}"/></radialGradient></defs><rect width="1280" height="720" fill="${bg}"/><rect width="1280" height="720" fill="url(#g)"/><text x="50%" y="52%" text-anchor="middle" fill="${fg}" opacity=".22" font-family="sans-serif" font-size="42" letter-spacing="10">${safe}</text></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="${safeHex(accent)}" stop-opacity=".28"/><stop offset="100%" stop-color="${bg}"/></radialGradient></defs><rect width="1280" height="720" fill="${bg}"/><rect width="1280" height="720" fill="url(#g)"/><text x="50%" y="52%" text-anchor="middle" fill="${fg}" opacity=".22" font-family="sans-serif" font-size="42" letter-spacing="10">${safe}</text></svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
     function resolveSiteMedia(p, m) {
-      const fb = svgFallbackUri(p.name, p.accent || "#d4af6a", p.arch === "editorial");
-      const s2 = m.s2 || m.s5 || m.gallery[0] || fb;
-      const s1 = m.s1 || s2, s1Fx = !m.s1 && s2 !== fb;
-      const s4 = m.s4 || s2;
-      const s3 = m.s3 || s4, s3Fx = !m.s3 && s4 !== fb;
-      const s5 = m.s5 || s2, s5Fx = !m.s5 && s2 !== fb;
-      return { logo: m.logo || "", s1, s2, s3, s4, s5, s1Fx, s3Fx, s5Fx, gallery: m.gallery || [] };
-    }
-
-    function buildSharedCRMModal(p) {
-      return `<div id="admMod" class="adm" role="dialog" aria-modal="true"><div class="abox">
-        <div class="arow"><strong style="letter-spacing:.14em;color:var(--acc);font-size:15px">OWNER LEADS CRM</strong><button id="admClose" class="abtn">✕ Close</button></div>
-        <div id="pinBox" style="margin-top:14px"><label class="albl">Owner PIN<input id="pinIn" type="password" placeholder="Enter PIN" autocomplete="off"/></label>
-        <button id="pinGo" class="acta">Unlock Leads Dashboard</button><div id="pinErr" style="color:#f87171;font-size:12px;margin-top:6px"></div></div>
-        <div id="admData" style="display:none"><div id="admNote" style="color:#9aa5b8;font-size:11px;margin:8px 0"></div>
-        <div style="overflow:auto"><table class="atbl"><thead><tr><th>Buyer</th><th>Item / Qty</th><th>INR</th><th>Status</th><th>WA</th></tr></thead><tbody id="lRows"></tbody></table></div></div>
-      </div></div>`;
+      const sm = sanitizeMedia(m);
+      const fb = svgFallbackUri(p.name, p.accent, p.arch === "editorial");
+      const s2 = sm.s2 || sm.s5 || sm.gallery[0] || fb;
+      const s1 = sm.s1 || s2, s1Fx = !sm.s1 && s2 !== fb;
+      const s4 = sm.s4 || s2;
+      const s3 = sm.s3 || s4, s3Fx = !sm.s3 && s4 !== fb;
+      const s5 = sm.s5 || s2, s5Fx = !sm.s5 && s2 !== fb;
+      return { logo: sm.logo, s1, s2, s3, s4, s5, s1Fx, s3Fx, s5Fx, gallery: sm.gallery };
     }
 
     function buildSharedCRMCss() {
       return `.adm{position:fixed;inset:0;z-index:90;background:rgba(3,5,9,.92);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:14px}.adm.on{display:flex}
       .abox{width:100%;max-width:740px;max-height:86svh;overflow:auto;background:#0a0e16;color:#f4f6fa;border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:18px;font-family:'Inter',system-ui,sans-serif}
-      .arow{display:flex;justify-content:space-between;align-items:center;gap:10px}.abtn{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
-      .albl{display:block;font-size:11px;color:#9aa5b8;margin-bottom:10px}.albl input{width:100%;margin-top:5px;padding:11px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:#05070c;color:#fff;font-size:14px}
-      .acta{width:100%;padding:12px;border-radius:12px;border:0;background:var(--acc);color:#05070c;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+      .arow{display:flex;justify-content:space-between;align-items:center;gap:10px}.abtn{min-height:38px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+      .albl{display:block;font-size:11px;color:#9aa5b8;margin-bottom:10px}.albl input{width:100%;min-height:44px;margin-top:5px;padding:11px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:#05070c;color:#fff;font-size:14px}
+      .acta{width:100%;min-height:44px;padding:12px;border-radius:12px;border:0;background:var(--acc);color:#05070c;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
       .atbl{width:100%;border-collapse:collapse;font-size:12px}.atbl th,.atbl td{padding:9px 7px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
-      .stpill{padding:4px 9px;border-radius:999px;border:0;font-size:10px;font-weight:800;cursor:pointer;background:#22c55e;color:#05070c}.stpill.c{background:#38bdf8}.stpill.d{background:var(--acc)}
-      .wmini{padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.2);color:#fff;font-size:10px;font-weight:700;text-decoration:none}`;
+      .stpill{min-height:28px;padding:4px 9px;border-radius:999px;border:0;font-size:10px;font-weight:800;cursor:pointer;background:#22c55e;color:#05070c}.stpill.c{background:#38bdf8}.stpill.d{background:var(--acc)}
+      .wmini{padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.2);color:#fff;font-size:10px;font-weight:700;text-decoration:none}
+      @media(max-width:380px){.g2{grid-template-columns:1fr!important}}`;
     }
 
-    function buildExportRuntime(p, phone) {
+    function buildSharedCRMModal(hasCloud) {
+      const note = hasCloud
+        ? "PIN is verified server-side by Google Apps Script (zero PIN stored in page source)."
+        : "Offline Demo Lock (local browser storage only — not secure authentication; connect Code.gs for server-side PIN).";
+      return `<div id="admMod" class="adm" role="dialog" aria-modal="true" aria-label="Owner Leads CRM"><div class="abox">
+        <div class="arow"><strong style="letter-spacing:.14em;color:var(--acc);font-size:15px">OWNER LEADS CRM</strong><button type="button" id="admClose" class="abtn">✕ Close</button></div>
+        <div style="margin-top:8px;font-size:11px;color:#9aa5b8">${esc(note)}</div>
+        <div id="pinBox" style="margin-top:14px"><label class="albl">Owner PIN<input id="pinIn" type="password" placeholder="Enter Owner PIN" autocomplete="off"/></label>
+        <button type="button" id="pinGo" class="acta">Unlock Leads Dashboard</button><div id="pinErr" style="color:#f87171;font-size:12px;margin-top:6px"></div></div>
+        <div id="admData" style="display:none"><div id="admNote" style="color:#9aa5b8;font-size:11px;margin:8px 0"></div>
+        <div style="overflow:auto"><table class="atbl"><thead><tr><th>Buyer</th><th>Item / Qty</th><th>INR</th><th>Status</th><th>WA</th></tr></thead><tbody id="lRows"></tbody></table></div></div>
+      </div></div>`;
+    }
+
+    async function buildExportRuntime(p, phone) {
+      const slug = slugify(p.id || p.name);
+      const crm = isValidCrmUrl(p.crmUrl) ? p.crmUrl.trim() : "";
+      const salt = "sf2:" + slug + ":";
+      const offlineHash = (!crm && p.adminPin) ? await sha256Hex(salt + p.adminPin) : "";
       const cfg = {
-        brand: p.name, slug: slugify(p.id || p.name), phone, pin: String(p.adminPin || "2026"),
-        crm: p.crmUrl || "", openH: Number(p.openH) || 9, closeH: Number(p.closeH) || 20, hours: p.hours || "",
-        arch: p.arch || "cinema", h1: p.h1 || ["BEFORE.", "TRANSFORM.", "FINISHED."], h2: p.h2 || ["DETAIL.", "REFINED.", "PERFECT."],
+        brand: p.name, slug, phone, crm, salt,
+        offlineHash, hasOfflinePin: Boolean(!crm && offlineHash),
+        openH: clampHour(p.openH, 9), closeH: clampHour(p.closeH, 20), hours: p.hours || "",
+        h1: p.h1 || ["BEFORE.", "TRANSFORM.", "FINISHED."], h2: p.h2 || ["DETAIL.", "REFINED.", "PERFECT."],
         cats: (p.categories && p.categories.length) ? p.categories : ["Standard", "Premium"],
         items: (p.items && p.items.length) ? p.items : [{ name: "Inquiry", spec: "", unit: "Unit", price: 0, moq: 1, desc: "" }]
       };
@@ -488,9 +599,15 @@
 (function(){
   const CFG=${jSafe(cfg)},$=id=>document.getElementById(id),LS_KEY="sf_crm_"+CFG.slug;
   const escH=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let cat=CFG.cats[0],pi=0,leads=[];
+  let cat=CFG.cats[0],pi=0,leads=[],activePin="";
   const istH=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Kolkata"})).getHours();
   if($("istDot")&&(istH<CFG.openH||istH>=CFG.closeH)){$("istDot").style.background="#f59e0b";if($("istTxt"))$("istTxt").textContent="Closed Now • "+CFG.hours;}
+
+  async function hashPin(v){
+    if(!globalThis.crypto?.subtle)return "";
+    const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(CFG.salt+v));
+    return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+  }
 
   function drawBooking(){
     const cc=$("catChips"),pl=$("pkgList");
@@ -507,14 +624,16 @@
 
   if($("subBtn"))$("subBtn").addEventListener("click",()=>{
     const it=CFG.items[pi]||CFG.items[0],q=$("bQty")?Math.max(1,Number($("bQty").value)||1):1,tot=q*(Number(it.price)||0);
-    const lead={id:"LD-"+Date.now().toString().slice(-6),brand:CFG.brand,buyer:($("bName")?.value||"").trim()||"Direct Buyer",phone:($("bPhone")?.value||"").trim()||"NA",city:($("bCity")?.value||"").trim()||cat,item:it.name,qty:q,total:tot,mode:cat,note:($("bNote")?.value||"").trim()||($("bDate")?.value||"Priority Slot"),status:"NEW"};
+    const dt=($("bDate")?.value||"").trim(),nt=($("bNote")?.value||"").trim();
+    const noteText=[dt?("Date: "+dt):"",nt].filter(Boolean).join(" | ")||"Priority Slot";
+    const lead={id:"LD-"+Date.now().toString().slice(-6),brand:CFG.brand,buyer:($("bName")?.value||"").trim()||"Direct Buyer",phone:($("bPhone")?.value||"").trim()||"NA",city:($("bCity")?.value||"").trim()||cat,item:it.name,qty:q,total:tot,mode:cat,note:noteText,status:"NEW"};
     const loc=JSON.parse(localStorage.getItem(LS_KEY)||"[]");loc.unshift(lead);localStorage.setItem(LS_KEY,JSON.stringify(loc.slice(0,60)));
     if(CFG.crm){fetch(CFG.crm,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"logLead",payload:lead}),redirect:"follow"}).catch(()=>{});}
     const msg="*"+CFG.brand+" — "+cat+"*\\nItem: "+it.name+" ("+it.spec+")\\nQty: "+q+" "+it.unit+" | Est: ₹"+tot.toLocaleString("en-IN")+"\\nBuyer: "+lead.buyer+" ("+lead.phone+")\\nLocation/Note: "+lead.city+" — "+lead.note;
     const waUrl="https://wa.me/"+CFG.phone+"?text="+encodeURIComponent(msg);
     if($("waLink"))$("waLink").href=waUrl;
     if($("bForm")&&$("bDone")){$("bForm").style.display="none";$("bDone").classList.add("on");}else{window.open(waUrl,"_blank");}
-    if($("crmMsg"))$("crmMsg").textContent="✓ Saved to Admin CRM & ready for WhatsApp.";
+    if($("crmMsg"))$("crmMsg").textContent="✓ Saved to CRM & ready for WhatsApp.";
   });
   if($("newLeadBtn"))$("newLeadBtn").addEventListener("click",()=>{$("bDone").classList.remove("on");$("bForm").style.display="block";});
 
@@ -524,34 +643,42 @@
       const st=l.status||"NEW",cls=st==="CONFIRMED"?"c":(st==="DONE"?"d":""),dPhone=String(l.phone||"").replace(/\\D+/g,"");
       const wHref=dPhone.length>=10?("https://wa.me/"+(dPhone.startsWith("91")?dPhone:"91"+dPhone.slice(-10))+"?text="+encodeURIComponent("Hello "+l.buyer+", update from "+CFG.brand+" regarding "+l.item)):"#";
       return '<tr><td><strong>'+escH(l.buyer)+'</strong><div style="color:#9aa5b8;font-size:10px">'+escH(l.phone)+' • '+escH(l.city)+'</div></td><td>'+escH(l.item)+' ×'+escH(l.qty)+'</td><td style="color:var(--acc);font-weight:700">₹'+Number(l.total||0).toLocaleString("en-IN")+'</td><td><button type="button" class="stpill '+cls+'" data-li="'+i+'">'+escH(st)+'</button></td><td>'+(wHref!=="#"?'<a class="wmini" target="_blank" rel="noreferrer" href="'+wHref+'">WA</a>':'—')+'</td></tr>';
-    }).join(""):'<tr><td colspan="5" style="color:#9aa5b8">No leads yet — submit a booking to test CRM.</td></tr>';
+    }).join(""):'<tr><td colspan="5" style="color:#9aa5b8">No leads yet — submit a booking to populate CRM.</td></tr>';
   }
   if($("lRows"))$("lRows").addEventListener("click",e=>{
     const b=e.target.closest("[data-li]");if(!b)return;
     const i=Number(b.dataset.li),order=["NEW","CONFIRMED","DONE"],nxt=order[(order.indexOf(leads[i].status||"NEW")+1)%3];
     leads[i].status=nxt;localStorage.setItem(LS_KEY,JSON.stringify(leads));drawLeads();
-    if(CFG.crm){fetch(CFG.crm,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"updateStatus",payload:{pin:$("pinIn").value.trim(),id:leads[i].id,status:nxt}}),redirect:"follow"}).catch(()=>{});}
+    if(CFG.crm&&activePin){fetch(CFG.crm,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"updateStatus",payload:{pin:activePin,id:leads[i].id,status:nxt}}),redirect:"follow"}).catch(()=>{});}
   });
-  const openAdm=()=>{$("admMod").classList.add("on");};
+  const openAdm=()=>{$("admMod").classList.add("on");$("pinIn")?.focus();};
+  const closeAdm=()=>{$("admMod").classList.remove("on");};
   document.querySelectorAll("[data-open-adm]").forEach(b=>b.addEventListener("click",openAdm));
   if(location.hash==="#admin")openAdm();
-  $("admClose").addEventListener("click",()=>$("admMod").classList.remove("on"));
+  $("admClose").addEventListener("click",closeAdm);
+  addEventListener("keydown",e=>{if(e.key==="Escape")closeAdm();});
   $("pinGo").addEventListener("click",async()=>{
-    const pin=$("pinIn").value.trim();
-    if(!CFG.crm&&pin!==CFG.pin){$("pinErr").textContent="Wrong Owner PIN";return;}
-    $("pinErr").textContent="";leads=JSON.parse(localStorage.getItem(LS_KEY)||"[]");
+    const pin=$("pinIn").value.trim();$("pinErr").textContent="";
     if(CFG.crm){
-      $("admNote").textContent="Verifying PIN & syncing Google Sheet CRM...";
+      if(!pin){$("pinErr").textContent="Enter Owner PIN configured in Code.gs Script Properties.";return;}
+      $("pinGo").disabled=true;
       try{
         const r=await fetch(CFG.crm,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"getLeads",payload:{pin}}),redirect:"follow"});
         const j=await r.json();
         if(!j.ok){$("pinErr").textContent=j.error||"Invalid Cloud PIN";return;}
-        leads=j.leads||[];$("admNote").textContent="Live Google Sheet Synced ("+leads.length+" leads)";
-      }catch{
-        if(pin!==CFG.pin){$("pinErr").textContent="Offline mode: wrong local PIN";return;}
-        $("admNote").textContent="Cloud unreachable — showing Offline Local CRM";
-      }
-    }else{$("admNote").textContent="Offline Local CRM Active (Connect Code.gs URL for Google Sheet sync)";}
+        activePin=pin;leads=j.leads||[];$("admNote").textContent="Live Google Sheet Synced ("+leads.length+" leads)";
+        $("pinBox").style.display="none";$("admData").style.display="block";drawLeads();
+      }catch{$("pinErr").textContent="Could not reach Google Apps Script CRM. Verify internet and deployment.";}
+      finally{$("pinGo").disabled=false;}
+      return;
+    }
+    if(CFG.hasOfflinePin){
+      if(!globalThis.crypto?.subtle){$("pinErr").textContent="HTTPS required for offline PIN check. Deploy via GitHub Pages or connect Code.gs.";return;}
+      const h=await hashPin(pin);
+      if(h!==CFG.offlineHash){$("pinErr").textContent="Wrong Offline Demo PIN";return;}
+    }
+    leads=JSON.parse(localStorage.getItem(LS_KEY)||"[]");
+    $("admNote").textContent="Offline Local Demo CRM ("+leads.length+" device-local leads)";
     $("pinBox").style.display="none";$("admData").style.display="block";drawLeads();
   });
 
@@ -575,35 +702,37 @@
 <\/script>`;
     }
 
-    function renderClientSite(p, mediaObj) {
-      const m = resolveSiteMedia(p, mediaObj || emptyMedia());
-      const acc = p.accent || "#d4af6a", phone = normPhone(p.phone), dispPhone = phone.slice(-10);
-      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name} ${p.address}`)}`;
-      const schema = jSafe({ "@context": "https://schema.org", "@type": "LocalBusiness", name: p.name, description: p.tagline, telephone: "+" + phone, address: { "@type": "PostalAddress", streetAddress: p.address, addressCountry: "IN" }, url: p.domain ? ("https://" + p.domain.replace(/^https?:\/\//, "")) : "" });
-      const logoEl = m.logo ? `<img src="${m.logo}" alt="${esc(p.name)}" style="height:34px;max-width:140px;object-fit:contain;border-radius:6px"/>` : `<span class="lmark">${esc(p.name.slice(0, 2).toUpperCase())}</span>`;
-      const faqs = (p.faqs || []).map((f) => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
-      const gal = m.gallery.length ? `<section class="wrap"><div class="ey">Verified Work &amp; Proof</div><div class="gal">${m.gallery.map((g, i) => `<img src="${g}" alt="${esc(p.name)} ${i + 1}" loading="lazy"/>`).join("")}</div></section>` : "";
-      const badges = (p.badges || []).map((b) => `<span class="bdg">${esc(b)}</span>`).join("");
+    async function renderClientSite(p, mediaObj) {
+      const sp = sanitizeProject(p), m = resolveSiteMedia(sp, mediaObj);
+      const acc = sp.accent, phone = normPhone(sp.phone), dispPhone = phone.slice(-10);
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${sp.name} ${sp.address}`)}`;
+      const schema = jSafe({ "@context": "https://schema.org", "@type": "LocalBusiness", name: sp.name, description: sp.tagline, telephone: "+" + phone, address: { "@type": "PostalAddress", streetAddress: sp.address, addressCountry: "IN" }, url: sp.domain ? ("https://" + sp.domain) : "" });
+      const logoEl = m.logo ? `<img src="${m.logo}" alt="${esc(sp.name)}" style="height:34px;max-width:140px;object-fit:contain;border-radius:6px"/>` : `<span class="lmark">${esc(sp.name.slice(0, 2).toUpperCase())}</span>`;
+      const faqs = sp.faqs.map((f) => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+      const gal = m.gallery.length ? `<section class="wrap"><div class="ey">Verified Work &amp; Proof</div><div class="gal">${m.gallery.map((g, i) => `<img src="${g}" alt="${esc(sp.name)} ${i + 1}" loading="lazy"/>`).join("")}</div></section>` : "";
+      const badges = sp.badges.map((b) => `<span class="bdg">${esc(b)}</span>`).join("");
       const bookingForm = `<div id="bForm"><div class="ey">Instant Booking &amp; Quote</div><div class="chips" id="catChips"></div><div id="pkgList"></div>
-        <div class="g2"><input id="bQty" type="number" min="1" value="1" aria-label="Quantity"/><input id="bCity" placeholder="City / Area" value="Howrah / Kolkata"/></div>
-        <div class="g2"><input id="bName" placeholder="Your Name / Company"/><input id="bPhone" placeholder="Phone / WhatsApp"/></div>
-        <input id="bNote" placeholder="Vehicle / Spec / Preferred Date or Slot"/>
+        <div class="g2"><input id="bQty" type="number" min="1" value="1" aria-label="Quantity"/><input id="bCity" placeholder="City / Area" value="Howrah / Kolkata" aria-label="City"/></div>
+        <div class="g2"><input id="bName" placeholder="Your Name / Company" aria-label="Name"/><input id="bPhone" placeholder="Phone / WhatsApp" aria-label="Phone"/></div>
+        <div class="g2"><input id="bDate" type="date" aria-label="Preferred Date"/><input id="bNote" placeholder="Vehicle / Spec / Slot Note" aria-label="Notes"/></div>
         <div class="totrow"><span>Estimated Total</span><strong id="bTotal">₹0</strong></div>
         <button id="subBtn" type="button" class="cta">Confirm &amp; WhatsApp →</button><div id="crmMsg" class="pmeta" style="text-align:center;color:#4ade80;margin-top:6px"></div></div>
-        <div id="bDone" class="okbox"><div class="chk">✓</div><h3>CONFIRMED.</h3><p class="pmeta" style="margin:8px 0 14px">Logged to Admin CRM. Tap below to open pre-filled WhatsApp confirmation.</p>
+        <div id="bDone" class="okbox"><div class="chk">✓</div><h3>CONFIRMED.</h3><p class="pmeta" style="margin:8px 0 14px">Logged to CRM. Tap below to open pre-filled WhatsApp confirmation.</p>
         <div style="display:grid;gap:8px"><a id="waLink" target="_blank" rel="noreferrer" class="cta" style="text-decoration:none;text-align:center">Open WhatsApp Alert →</a><button id="newLeadBtn" type="button" class="pill">Submit Another Inquiry</button></div></div>`;
+      const runtime = await buildExportRuntime(sp, phone);
+      const crmModal = buildSharedCRMModal(Boolean(sp.crmUrl));
 
-      if (p.arch === "industrial") {
+      if (sp.arch === "industrial") {
         return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(p.name)} — ${esc(p.tagline)}</title><meta name="description" content="${esc(p.tagline)} | ${esc(p.address)}">
+<title>${esc(sp.name)} — ${esc(sp.tagline)}</title><meta name="description" content="${esc(sp.tagline)} | ${esc(sp.address)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${schema}<\/script><style>
 :root{--acc:${acc};--bg:#070a10;--panel:#0f141f;--ink:#f3f6fb;--muted:#97a3b8;--line:rgba(255,255,255,.11)}
 *{box-sizing:border-box;margin:0;padding:0}html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:clip;line-height:1.5}
 .nav{position:sticky;top:0;z-index:30;background:rgba(7,10,16,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-in,.wrap{max-width:1140px;margin:0 auto;padding:14px 18px}.nav-in{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nav-in,.wrap{max-width:1140px;margin:0 auto;padding:14px 18px}.nav-in{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}.lmark{width:34px;height:34px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:12px}
-.pill{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;text-decoration:none}
+.pill{min-height:38px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;text-decoration:none}
 .pill.g{background:var(--acc);color:#070a10;border-color:var(--acc)}.ey{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
 .hero{display:grid;gap:24px;padding:28px 18px;align-items:center}.grid2{display:grid;gap:20px;align-items:start}
 @media(min-width:860px){.hero{grid-template-columns:1.1fr .9fr}.grid2{grid-template-columns:1.15fr .85fr}}
@@ -612,89 +741,89 @@ h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,4.8vw,3.5rem);lin
 .dot{width:8px;height:8px;border-radius:50%;background:#22c55e}.hvis{display:grid;gap:10px}.hvis img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
 .bdgs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.bdg{padding:6px 11px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:11px;font-weight:600}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.ch{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer}.ch.on{background:var(--acc);color:#070a10;border-color:var(--acc)}
+.ch{min-height:36px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer}.ch.on{background:var(--acc);color:#070a10;border-color:var(--acc)}
 .pkg{width:100%;text-align:left;padding:13px;border-radius:13px;border:1px solid var(--line);background:#090d15;color:var(--ink);margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .pkg.on{border-color:var(--acc);background:rgba(212,175,106,.1)}.pmeta{font-size:11px;color:var(--muted);margin-top:2px}.pprice{font-family:ui-monospace,monospace;color:var(--acc);font-size:15px;flex-shrink:0}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}input{width:100%;padding:11px;border-radius:11px;border:1px solid var(--line);background:#070a10;color:var(--ink);font:inherit;font-size:13px;margin-bottom:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}input{width:100%;min-height:44px;padding:11px;border-radius:11px;border:1px solid var(--line);background:#070a10;color:var(--ink);font:inherit;font-size:14px;margin-bottom:8px}
 .totrow{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:12px 0;margin:4px 0}.totrow strong{font-family:ui-monospace,monospace;font-size:22px;color:var(--acc)}
-.cta{width:100%;padding:13px;border-radius:12px;border:0;background:var(--acc);color:#070a10;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.cta{width:100%;min-height:46px;padding:13px;border-radius:12px;border:0;background:var(--acc);color:#070a10;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .okbox{display:none;text-align:center;padding:18px 8px}.okbox.on{display:block}.chk{width:48px;height:48px;border-radius:50%;background:#22c55e;color:#070a10;font-size:24px;font-weight:900;display:grid;place-items:center;margin:0 auto 10px}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .faq{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:8px}.faq summary{cursor:pointer;font-weight:700;font-size:13px}.faq p{color:var(--muted);font-size:12px;margin-top:7px}
 ${buildSharedCRMCss()}
 @media print{body{background:#fff;color:#000}.nav,.no-print,.adm{display:none!important}.card,.pkg,.faq,.bdg{background:#fff;color:#000;border:1px solid #bbb}}
 </style></head><body>
-<nav class="nav"><div class="nav-in"><div class="brand">${logoEl}<div><strong style="font-size:14px;letter-spacing:.08em">${esc(p.name)}</strong><div class="pmeta">${esc(p.domain || p.address)}</div></div></div>
+<nav class="nav"><div class="nav-in"><div class="brand">${logoEl}<div><strong style="font-size:14px;letter-spacing:.08em">${esc(sp.name)}</strong><div class="pmeta">${esc(sp.domain || sp.address)}</div></div></div>
 <div style="display:flex;gap:7px" class="no-print"><button type="button" class="pill" onclick="window.print()">Spec PDF</button><button type="button" class="pill" data-open-adm>Admin</button><a class="pill g" href="tel:+${phone}">Call ${esc(dispPhone)}</a></div></div></nav>
-<header class="wrap hero"><div><div class="stat"><span id="istDot" class="dot"></span><span id="istTxt">${esc(p.hours)}</span></div>
-<h1>${esc(p.tagline)}</h1><p class="pmeta" style="font-size:14px;margin:12px 0 18px">${esc(p.delivery)} • ${esc(p.address)}</p>
+<header class="wrap hero"><div><div class="stat"><span id="istDot" class="dot"></span><span id="istTxt">${esc(sp.hours)}</span></div>
+<h1>${esc(sp.tagline)}</h1><p class="pmeta" style="font-size:14px;margin:12px 0 18px">${esc(sp.delivery)} • ${esc(sp.address)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px" class="no-print"><a href="#quote" class="pill g">Bulk Rate &amp; Spec Calculator ↓</a><a href="${mapUrl}" target="_blank" rel="noreferrer" class="pill">Google Maps →</a></div>
-<div class="bdgs">${badges}</div></div><div class="hvis"><img src="${m.s2}" alt="${esc(p.name)}"/><img src="${m.s4}" alt="${esc(p.name)} Close-up" style="aspect-ratio:21/9"/></div></header>
+<div class="bdgs">${badges}</div></div><div class="hvis"><img src="${m.s2}" alt="${esc(sp.name)}"/><img src="${m.s4}" alt="${esc(sp.name)} Detail" style="aspect-ratio:21/9"/></div></header>
 <main id="quote" class="wrap"><div class="ey">01 / Technical Specification &amp; Direct Inquiry Desk</div><div class="grid2"><div class="card">${bookingForm}</div>
-<div class="card"><div class="ey">Commercial Highlights &amp; Dispatch</div><p class="pmeta" style="font-size:13px;margin-bottom:12px">${esc(p.finaleSub)}</p>
+<div class="card"><div class="ey">Commercial Highlights &amp; Dispatch</div><p class="pmeta" style="font-size:13px;margin-bottom:12px">${esc(sp.finaleSub)}</p>
 <img src="${m.s5}" alt="Dispatch" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:12px"/>
-<div class="pmeta"><strong>Address:</strong> ${esc(p.address)}</div><div class="pmeta"><strong>Hours:</strong> ${esc(p.hours)}</div><div class="pmeta"><strong>Phone:</strong> +${esc(phone)}</div></div></div></main>
+<div class="pmeta"><strong>Address:</strong> ${esc(sp.address)}</div><div class="pmeta"><strong>Hours:</strong> ${esc(sp.hours)}</div><div class="pmeta"><strong>Phone:</strong> +${esc(phone)}</div></div></div></main>
 ${gal}<section class="wrap"><div class="ey">02 / Buyer FAQs &amp; Location</div>${faqs}</section>
-${buildSharedCRMModal(p)}${buildExportRuntime(p, phone)}</body></html>`;
+${crmModal}${runtime}</body></html>`;
       }
 
-      if (p.arch === "editorial") {
+      if (sp.arch === "editorial") {
         return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(p.name)} — ${esc(p.tagline)}</title><meta name="description" content="${esc(p.tagline)} | ${esc(p.address)}">
+<title>${esc(sp.name)} — ${esc(sp.tagline)}</title><meta name="description" content="${esc(sp.tagline)} | ${esc(sp.address)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${schema}<\/script><style>
 :root{--acc:${acc};--bg:#faf9f6;--panel:#ffffff;--ink:#141518;--muted:#5b606b;--line:rgba(20,21,24,.12)}
 *{box-sizing:border-box;margin:0;padding:0}html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:clip;line-height:1.55}
 .nav{position:sticky;top:0;z-index:30;background:rgba(250,249,246,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in,.wrap{max-width:1100px;margin:0 auto;padding:16px 18px}.nav-in{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nav-in,.wrap{max-width:1100px;margin:0 auto;padding:16px 18px}.nav-in{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}.lmark{width:34px;height:34px;border-radius:50%;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15px}
-.pill{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.pill{min-height:38px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
 .pill.g{background:var(--ink);color:#faf9f6;border-color:var(--ink)}.ey{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
-h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.01em}h1{font-size:clamp(2.4rem,6vw,4.6rem)}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;line-height:1.02;letter-spacing:-.01em}h1{font-size:clamp(2.3rem,6vw,4.5rem)}
 .stat{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);margin-bottom:12px}.dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
 .ba{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);touch-action:none;cursor:ew-resize;user-select:none;--s:50%}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.raw-fx{filter:grayscale(.75) sepia(.22) brightness(.7)}
 .ba-after{clip-path:inset(0 calc(100% - var(--s)) 0 0)}.ba-line{position:absolute;top:0;bottom:0;left:var(--s);width:2px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.5)}
-.ba-knob{position:absolute;top:50%;left:var(--s);transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#141518;display:grid;place-items:center;font-weight:900;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.ba-knob{position:absolute;top:50%;left:var(--s);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#141518;display:grid;place-items:center;font-weight:900;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
 .grid2{display:grid;gap:22px;margin-top:20px}@media(min-width:860px){.grid2{grid-template-columns:1.1fr .9fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.ch{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer}.ch.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ch{min-height:36px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer}.ch.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pkg{width:100%;text-align:left;padding:13px;border-radius:12px;border:1px solid var(--line);background:#faf9f6;color:var(--ink);margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .pkg.on{border-color:var(--acc);background:#fff;box-shadow:0 0 0 1px var(--acc)}.pmeta{font-size:12px;color:var(--muted)}.pprice{font-family:ui-monospace,monospace;color:var(--acc);font-weight:700;flex-shrink:0}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#faf9f6;color:var(--ink);font:inherit;font-size:13px;margin-bottom:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}input{width:100%;min-height:44px;padding:11px;border-radius:10px;border:1px solid var(--line);background:#faf9f6;color:var(--ink);font:inherit;font-size:14px;margin-bottom:8px}
 .totrow{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:12px 0}.totrow strong{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ink)}
-.cta{width:100%;padding:13px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.cta{width:100%;min-height:46px;padding:13px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 .okbox{display:none;text-align:center;padding:18px 8px}.okbox.on{display:block}.chk{width:46px;height:46px;border-radius:50%;background:#16a34a;color:#fff;font-size:22px;display:grid;place-items:center;margin:0 auto 10px}
 .bdgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.bdg{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:11px;background:#fff}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:8px}.faq summary{cursor:pointer;font-weight:600;font-size:14px}.faq p{color:var(--muted);font-size:13px;margin-top:7px}
 ${buildSharedCRMCss()}
 @media print{.nav,.adm{display:none!important}}
 </style></head><body>
-<nav class="nav"><div class="nav-in"><div class="brand">${logoEl}<strong style="font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.08em">${esc(p.name)}</strong></div>
+<nav class="nav"><div class="nav-in"><div class="brand">${logoEl}<strong style="font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.08em">${esc(sp.name)}</strong></div>
 <div style="display:flex;gap:7px"><button type="button" class="pill" data-open-adm>Admin</button><a class="pill g" href="tel:+${phone}">Call ${esc(dispPhone)}</a></div></div></nav>
-<header class="wrap" style="padding-top:34px;border-bottom:1px solid var(--line)"><div class="stat"><span id="istDot" class="dot"></span><span id="istTxt">${esc(p.hours)}</span></div>
-<h1>${esc(p.tagline)}</h1><p class="pmeta" style="max-width:620px;margin:12px 0 18px">${esc(p.delivery)} • ${esc(p.address)}</p><div class="bdgs">${badges}</div></header>
+<header class="wrap" style="padding-top:34px;border-bottom:1px solid var(--line)"><div class="stat"><span id="istDot" class="dot"></span><span id="istTxt">${esc(sp.hours)}</span></div>
+<h1>${esc(sp.tagline)}</h1><p class="pmeta" style="max-width:620px;margin:12px 0 18px">${esc(sp.delivery)} • ${esc(sp.address)}</p><div class="bdgs">${badges}</div></header>
 <section class="wrap"><div class="ey">01 / Interactive 50/50 Craft Inspection (Drag Handle)</div>
-<div id="baSlider" class="ba"><img src="${m.s1}" class="${m.s1Fx ? "raw-fx" : ""}" alt="Before"/><img src="${m.s2}" class="ba-after" alt="After"/><div class="ba-line"></div><div class="ba-knob">↔</div></div></section>
+<div id="baSlider" class="ba" role="region" aria-label="Before and after comparison"><img src="${m.s1}" class="${m.s1Fx ? "raw-fx" : ""}" alt="Before"/><img src="${m.s2}" class="ba-after" alt="After"/><div class="ba-line"></div><div class="ba-knob" aria-hidden="true">↔</div></div></section>
 <main id="quote" class="wrap"><div class="grid2"><div class="card">${bookingForm}</div>
 <div class="card"><div class="ey">Atelier Detail &amp; Location</div><img src="${m.s4}" alt="Macro Detail" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:14px"/>
-<p class="pmeta" style="margin-bottom:14px">${esc(p.finaleSub)}</p><a href="${mapUrl}" target="_blank" rel="noreferrer" class="pill">Open Google Maps →</a></div></div></main>
+<p class="pmeta" style="margin-bottom:14px">${esc(sp.finaleSub)}</p><a href="${mapUrl}" target="_blank" rel="noreferrer" class="pill">Open Google Maps →</a></div></div></main>
 ${gal}<section class="wrap"><div class="ey">02 / Concierge Questions</div>${faqs}</section>
-${buildSharedCRMModal(p)}${buildExportRuntime(p, phone)}</body></html>`;
+${crmModal}${runtime}</body></html>`;
       }
 
-      /* DEFAULT: ARCHITECTURE 1 — SCROLL-CINEMA FLAGSHIP ($1,500 STANDARD) */
+      /* ARCHITECTURE 1: SCROLL-CINEMA FLAGSHIP */
       return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(p.name)} — ${esc(p.tagline)}</title><meta name="description" content="${esc(p.tagline)} | ${esc(p.address)}">
+<title>${esc(sp.name)} — ${esc(sp.tagline)}</title><meta name="description" content="${esc(sp.tagline)} | ${esc(sp.address)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${schema}<\/script><style>
 :root{--acc:${acc};--bg:#040507;--ink:#f5f6f8;--muted:#9ea6b5}
 *{box-sizing:border-box;margin:0;padding:0}html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:clip}
-.nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(4,5,7,.88),transparent)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(180deg,rgba(4,5,7,.88),transparent)}
 .brand{display:flex;align-items:center;gap:9px;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.14em;color:#fff}
 .lmark{width:30px;height:30px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);display:grid;place-items:center;font-family:'Inter',sans-serif;font-size:11px;font-weight:800}
-.pill{padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);background:rgba(4,5,7,.58);backdrop-filter:blur(10px);color:#fff;text-decoration:none;cursor:pointer}
+.pill{min-height:38px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);background:rgba(4,5,7,.58);backdrop-filter:blur(10px);color:#fff;text-decoration:none;cursor:pointer}
 .pill.g{background:var(--acc);color:#040507;border-color:var(--acc)}
 .track{position:relative;height:230vh}.stage{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;background:#040507}
 .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none}
@@ -704,18 +833,18 @@ ${buildSharedCRMModal(p)}${buildExportRuntime(p, phone)}</body></html>`;
 .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 35%,rgba(4,5,7,.7) 100%),linear-gradient(180deg,rgba(4,5,7,.45) 0%,transparent 35%,rgba(4,5,7,.92) 100%);z-index:5;pointer-events:none}
 .hud{position:absolute;left:0;right:0;bottom:8svh;z-index:6;padding:0 20px;max-width:1200px;margin:0 auto;pointer-events:none}
 .ey{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
-.big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.1rem,11vw,7.2rem);line-height:.9;letter-spacing:.02em;color:#fff;text-shadow:0 12px 40px rgba(0,0,0,.78)}
+.big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,11vw,7.2rem);line-height:.9;letter-spacing:.02em;color:#fff;text-shadow:0 12px 40px rgba(0,0,0,.78)}
 .cue{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .finale{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:86px 18px 46px}
 .fwrap{position:relative;z-index:6;width:100%;max-width:1180px;margin:0 auto;display:grid;gap:26px;align-items:end}@media(min-width:860px){.fwrap{grid-template-columns:1.1fr .9fr;align-items:center}}
 .glass{background:rgba(9,11,16,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.68)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 12px}
-.ch{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#d7dce6;font-size:11px;font-weight:700;cursor:pointer}.ch.on{background:var(--acc);color:#040507;border-color:var(--acc)}
+.ch{min-height:36px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#d7dce6;font-size:11px;font-weight:700;cursor:pointer}.ch.on{background:var(--acc);color:#040507;border-color:var(--acc)}
 .pkg{width:100%;text-align:left;padding:12px 13px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pkg.on{border-color:var(--acc);background:rgba(212,175,106,.14)}.pmeta{font-size:11px;color:var(--muted);margin-top:2px}.pprice{color:var(--acc);font-weight:700;flex-shrink:0}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}input{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.5);color:#fff;font:inherit;font-size:13px;margin-bottom:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}input{width:100%;min-height:44px;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.5);color:#fff;font:inherit;font-size:14px;margin-bottom:8px}
 .totrow{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.12);padding:10px 0;margin:4px 0}.totrow strong{color:var(--acc);font-size:20px}
-.cta{width:100%;padding:14px;border-radius:14px;border:0;background:var(--acc);color:#040507;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.cta{width:100%;min-height:46px;padding:14px;border-radius:14px;border:0;background:var(--acc);color:#040507;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 .okbox{display:none;text-align:center;padding:22px 10px}.okbox.on{display:block}.chk{width:54px;height:54px;border-radius:50%;background:#22c55e;color:#040507;font-size:26px;font-weight:900;display:grid;place-items:center;margin:0 auto 12px}
 .wrap{max-width:1180px;margin:0 auto;padding:34px 18px}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.12)}
 .faq{background:#0c1018;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;margin-bottom:8px}.faq summary{cursor:pointer;font-weight:600;font-size:14px}.faq p{color:var(--muted);font-size:13px;margin-top:8px}
@@ -724,31 +853,43 @@ ${buildSharedCRMCss()}
 @media(prefers-reduced-motion:reduce){.track{height:auto}.stage{position:relative;height:78svh}.after{clip-path:none}.beam{display:none}}
 @media print{.nav,.adm{display:none!important}.track{height:auto}.stage{position:relative;height:280px}}
 </style></head><body>
-<nav class="nav"><div class="brand">${logoEl}<span>${esc(p.name)}</span></div><div style="display:flex;gap:8px"><button type="button" class="pill" data-open-adm>Admin</button><a href="#book" class="pill g">Book Now</a></div></nav>
+<nav class="nav"><div class="brand">${logoEl}<span>${esc(sp.name)}</span></div><div style="display:flex;gap:8px"><button type="button" class="pill" data-open-adm>Admin</button><a href="#book" class="pill g">Book Now</a></div></nav>
 <section class="track" id="t1" style="--p:0.08"><div class="stage"><img class="layer ${m.s1Fx ? "raw-fx" : ""}" src="${m.s1}" alt="Before"><img class="layer after" src="${m.s2}" alt="After"><div class="beam"></div><div class="vig"></div>
-<div class="hud"><div class="ey"><span id="istDot" class="dot"></span><span id="istTxt">${esc(p.hours)}</span></div><h1 class="big" id="h1">${esc((p.h1 || [])[0] || p.name)}</h1><div class="cue" id="c1">↓ Scroll To Reveal</div></div></div></section>
+<div class="hud"><div class="ey"><span id="istDot" class="dot"></span><span id="istTxt">${esc(sp.hours)}</span></div><h1 class="big" id="h1">${esc(sp.h1[0] || sp.name)}</h1><div class="cue" id="c1">↓ Scroll To Reveal</div></div></div></section>
 <section class="track" id="t2" style="--p:0.08"><div class="stage"><img class="layer ${m.s3Fx ? "raw-fx" : ""}" src="${m.s3}" alt="Macro Before"><img class="layer after" src="${m.s4}" alt="Macro After"><div class="beam"></div><div class="vig"></div>
-<div class="hud"><div class="ey">Precision Craft • Macro Detail</div><h2 class="big" id="h2">${esc((p.h2 || [])[0] || "LOOK CLOSER.")}</h2><div class="cue" id="c2">↓ Scroll To Inspect</div></div></div></section>
+<div class="hud"><div class="ey">Precision Craft • Macro Detail</div><h2 class="big" id="h2">${esc(sp.h2[0] || "LOOK CLOSER.")}</h2><div class="cue" id="c2">↓ Scroll To Inspect</div></div></div></section>
 <section class="finale" id="book"><img class="layer ${m.s5Fx ? "sun-fx" : ""}" src="${m.s5}" alt="Finale"><div class="vig" style="background:linear-gradient(90deg,rgba(4,5,7,.58) 0%,rgba(4,5,7,.28) 45%,rgba(4,5,7,.92) 100%)"></div>
-<div class="fwrap"><div><div class="ey">${esc(p.address)}</div><h2 class="big">${esc(p.finaleTitle)}</h2><p style="color:#d6dce8;font-size:14px;max-width:440px;margin:10px 0 16px">${esc(p.finaleSub)}</p>
+<div class="fwrap"><div><div class="ey">${esc(sp.address)}</div><h2 class="big">${esc(sp.finaleTitle)}</h2><p style="color:#d6dce8;font-size:14px;max-width:440px;margin:10px 0 16px">${esc(sp.finaleSub)}</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="tel:+${phone}" class="pill">Call ${esc(dispPhone)}</a><a href="${mapUrl}" target="_blank" rel="noreferrer" class="pill">Google Maps →</a></div></div>
 <div class="glass">${bookingForm}</div></div></section>
 ${gal}<section class="wrap"><div class="ey">Questions &amp; Trust</div>${faqs}</section>
-${buildSharedCRMModal(p)}${buildExportRuntime(p, phone)}</body></html>`;
+${crmModal}${runtime}</body></html>`;
     }
 
     /* ==================== MODULE 7: OBSIDIAN PRO STUDIO UI CONTROLLER ==================== */
     let vault = { activeId: "drive-shine", projects: JSON.parse(JSON.stringify(PRESETS)) };
     let activeMedia = emptyMedia();
-    let tab = "vault", viewMode = "mobile", saveTimer = null, toastTimer = null, confirmFn = null;
+    let tab = "vault", viewMode = "mobile", saveTimer = null, toastTimer = null, confirmFn = null, loadSeq = 0, lastFocus = null;
 
     const cur = () => vault.projects[vault.activeId] || Object.values(vault.projects)[0];
     function toast(msg) {
       const t = $("toast"); t.textContent = msg; t.classList.add("on");
       clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
     }
+    function openModal(id) {
+      lastFocus = document.activeElement;
+      $(id).classList.add("on");
+      try { history.pushState({ sfModal: id }, ""); } catch {}
+    }
+    function closeModals(fromPop = false) {
+      const wasOpen = $("demoModal").classList.contains("on") || $("cfmModal").classList.contains("on");
+      $("demoModal").classList.remove("on"); $("demoFrame").srcdoc = "";
+      $("cfmModal").classList.remove("on"); confirmFn = null;
+      if (wasOpen && !fromPop && history.state?.sfModal) { try { history.back(); } catch {} }
+      if (lastFocus?.focus) { try { lastFocus.focus(); } catch {} lastFocus = null; }
+    }
     function askConfirm(msg, onYes) {
-      $("cfmMsg").textContent = msg; confirmFn = onYes; $("cfmModal").classList.add("on");
+      $("cfmMsg").textContent = msg; confirmFn = onYes; openModal("cfmModal"); $("cfmNo").focus();
     }
     function updateHeader() {
       const p = cur(), qa = runCommercialQA(p, activeMedia);
@@ -757,25 +898,31 @@ ${buildSharedCRMModal(p)}${buildExportRuntime(p, phone)}</body></html>`;
       $("qaBadge").textContent = `${qa.score}/100`;
       $("qaBadge").className = `pill ${qa.ready ? "ok" : "warn"}`;
     }
-    function persistMeta(now = false) {
+    function flushMeta() {
+      clearTimeout(saveTimer); saveTimer = null;
       updateHeader();
+      try { localStorage.setItem(META_MIRROR, JSON.stringify(vault)); } catch {}
+      return idbPut("meta", "vault_v2", vault).catch(() => {});
+    }
+    function persistMeta(now = false) {
+      if (now) return flushMeta();
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        try { localStorage.setItem(META_MIRROR, JSON.stringify(vault)); } catch {}
-        idbPut("meta", "vault_v2", vault).catch(() => {});
-      }, now ? 0 : 250);
+      saveTimer = setTimeout(() => { flushMeta(); }, 250);
     }
     async function persistMedia() {
       updateHeader();
-      await idbPut("media", cur().id, activeMedia).catch(() => toast("Storage quota reached — reduce gallery size"));
+      await idbPut("media", cur().id, activeMedia).catch(() => toast("Storage full — remove unused gallery photos"));
     }
     async function switchProject(id) {
       if (!vault.projects[id]) return;
+      await flushMeta();
+      const seq = ++loadSeq;
       vault.activeId = id;
       activeMedia = emptyMedia();
       const loaded = await idbGet("media", id).catch(() => null);
-      if (loaded) activeMedia = { ...emptyMedia(), ...loaded };
-      persistMeta(true); draw(); toast(`Loaded ${cur().name}`);
+      if (seq !== loadSeq) return;
+      activeMedia = sanitizeMedia(loaded);
+      await flushMeta(); draw(); toast(`Loaded ${cur().name}`);
     }
     async function copyText(txt, label) {
       try { await navigator.clipboard.writeText(txt); toast(`${label} copied`); }
@@ -783,30 +930,33 @@ ${buildSharedCRMModal(p)}${buildExportRuntime(p, phone)}</body></html>`;
     }
 
     function viewVault(p) {
-      const chips = Object.values(vault.projects).map((x) => `<button class="chip ${x.id === p.id ? "on" : ""}" data-proj="${esc(x.id)}">${esc(x.name)}</button>`).join("");
-      return `<div class="card"><div class="row"><span class="eyebrow" style="margin:0">Isolated Client Vault</span><div class="wrap-row"><button id="expJsonBtn" class="mini">Backup JSON</button><label class="mini" style="margin:0;display:inline-flex;align-items:center">Restore<input id="impJsonIn" type="file" accept="application/json" hidden/></label></div></div>
+      const chips = Object.values(vault.projects).map((x) => `<button type="button" class="chip ${x.id === p.id ? "on" : ""}" data-proj="${esc(x.id)}">${esc(x.name)}</button>`).join("");
+      return `<div class="card"><div class="row"><span class="eyebrow" style="margin:0">Isolated Client Vault</span><div class="wrap-row"><button type="button" id="expJsonBtn" class="mini">Backup JSON</button><label class="mini" style="margin:0">Restore<input id="impJsonIn" type="file" accept="application/json" hidden/></label></div></div>
         <div class="wrap-row mt">${chips}</div>
         <details class="subcard"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--acc)">+ New Client (5-Question Intake)</summary>
           <input id="ncName" placeholder="1. Brand Name (e.g. Royal Motors)"/>
           <input id="ncNiche" placeholder="2. Business Niche (e.g. Car Detailing / Wire / Jewellery)"/>
           <div class="g2"><input id="ncPhone" placeholder="3. WhatsApp (91...)"/><select id="ncArch"><option value="cinema">Scroll-Cinema Flagship</option><option value="industrial">Industrial B2B Precision</option><option value="editorial">Luxury Swiss Editorial</option></select></div>
           <input id="ncAddr" placeholder="4. Full City / Shop Address"/>
-          <button id="addCliBtn" class="btn btn-p full">Create Isolated Client Project</button>
+          <button type="button" id="addCliBtn" class="btn btn-p full">Create Isolated Client Project</button>
         </details></div>
-        <div class="card"><div class="row"><span class="eyebrow" style="margin:0">Active Client Profile</span>${Object.keys(vault.projects).length > 1 ? `<button id="delCliBtn" class="mini" style="color:#fca5a5">Delete Client</button>` : ""}</div>
+        <div class="card"><div class="row"><span class="eyebrow" style="margin:0">Active Client Profile</span>${Object.keys(vault.projects).length > 1 ? `<button type="button" id="delCliBtn" class="mini" style="color:#fca5a5">Delete Client</button>` : ""}</div>
         <label class="mt">Brand Name<input data-field="name" value="${esc(p.name)}"/></label>
         <label>Business Niche (Drives AI Prompt Director)<input data-field="niche" value="${esc(p.niche)}"/></label>
         <label>Tagline / Hero Promise<input data-field="tagline" value="${esc(p.tagline)}"/></label>
         <div class="g2"><label>WhatsApp / Call (91...)<input data-field="phone" value="${esc(p.phone)}"/></label><label>Target Domain<input data-field="domain" value="${esc(p.domain)}"/></label></div>
         <label>Full Address<input data-field="address" value="${esc(p.address)}"/></label>
-        <div class="g2"><label>Business Hours (IST)<input data-field="hours" value="${esc(p.hours)}"/></label><label>Owner Admin CRM PIN<input data-field="adminPin" value="${esc(p.adminPin)}"/></label></div>
+        <label>Display Hours (IST)<input data-field="hours" value="${esc(p.hours)}"/></label>
+        <div class="g2"><label>IST Open Hour (0–23)<input type="number" min="0" max="23" data-field="openH" data-num="1" value="${esc(p.openH)}"/></label><label>IST Close Hour (0–23)<input type="number" min="0" max="23" data-field="closeH" data-num="1" value="${esc(p.closeH)}"/></label></div>
         <div class="g2"><label>Deal Total (INR)<input type="number" data-field="dealTotal" data-num="1" value="${esc(p.dealTotal)}"/></label><label>Advance (INR)<input type="number" data-field="dealAdvance" data-num="1" value="${esc(p.dealAdvance)}"/></label></div>
-        <label>Google Sheets Apps Script CRM URL (Code.gs)<input data-field="crmUrl" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(p.crmUrl)}"/></label>
-        <div class="row"><span id="crmPingMsg" class="muted">Optional cloud CRM sync</span><button id="pingCrmBtn" class="mini">Test CRM URL</button></div></div>`;
+        <label>Google Apps Script CRM URL (Code.gs)<input data-field="crmUrl" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(p.crmUrl)}"/></label>
+        <div class="row mb"><span id="crmPingMsg" class="muted">${isValidCrmUrl(p.crmUrl) ? "Cloud CRM URL formatted cleanly" : "Optional: connect Code.gs for secure cloud CRM"}</span><button type="button" id="pingCrmBtn" class="mini">Test CRM URL</button></div>
+        <label>Offline Demo PIN (Used ONLY when CRM URL is empty)<input type="password" data-field="adminPin" placeholder="Leave blank for open demo or set offline demo PIN" value="${esc(p.adminPin)}"/></label>
+        <div class="notice">Security note: When a Google Apps Script CRM URL is set, NO PIN is embedded in the exported HTML — authentication happens server-side in Code.gs Script Properties.</div></div>`;
     }
 
     function viewMedia(p) {
-      const m = activeMedia;
+      const m = activeMedia, kb = mediaSizeKb(m);
       const slots = [
         ["logo", "Brand Logo", true], ["s2", "S2 • After / Clean Hero", false],
         ["s1", "S1 • Before / Dirty", false], ["s4", "S4 • Macro Clean", false],
@@ -814,110 +964,121 @@ ${buildSharedCRMModal(p)}${buildExportRuntime(p, phone)}</body></html>`;
       ];
       const slotCards = slots.map(([k, lbl, cont]) => `<div class="slot"><div class="slot-head"><span>${lbl}</span></div>
         ${m[k] ? `<img class="slot-img ${cont ? "contain" : ""}" src="${m[k]}" alt="${lbl}"/>` : `<div class="slot-empty">Empty Slot</div>`}
-        <div class="slot-foot"><label>Set<input type="file" accept="image/*" data-slotup="${k}" hidden/></label>${m[k] ? `<button data-clrs="${k}">Clear</button>` : ""}</div></div>`).join("");
-      const galCards = (m.gallery || []).map((src, i) => `<div class="gcard"><img src="${src}" alt="Proof ${i + 1}"/>
-        <div class="gact"><button data-prom="s1:${i}">S1</button><button data-prom="s2:${i}">S2</button><button data-prom="s3:${i}">S3</button><button data-prom="s4:${i}">S4</button><button data-prom="s5:${i}">S5</button><button data-delg="${i}" style="color:#fca5a5">Del</button></div></div>`).join("");
+        <div class="slot-foot"><label>Set<input type="file" accept="image/jpeg,image/png,image/webp" data-slotup="${k}" hidden/></label>${m[k] ? `<button type="button" data-clrs="${k}">Clear</button>` : ""}</div></div>`).join("");
+      const galCards = m.gallery.map((src, i) => `<div class="gcard"><img src="${src}" alt="Proof ${i + 1}"/>
+        <div class="gact"><button type="button" data-prom="s1:${i}">S1</button><button type="button" data-prom="s2:${i}">S2</button><button type="button" data-prom="s3:${i}">S3</button><button type="button" data-prom="s4:${i}">S4</button><button type="button" data-prom="s5:${i}">S5</button><button type="button" data-delg="${i}" style="color:#fca5a5">Del</button></div></div>`).join("");
       const prompts = buildPromptPack(p);
-      return `<div class="card"><div class="row"><span class="eyebrow" style="margin:0">IndexedDB Media Vault (12-Photo Bulk)</span><button id="clrAllMedBtn" class="mini" style="color:#fca5a5">Clear All</button></div>
-        <p class="muted mt">Select up to 12 photos at once. Sequential WebP compression keeps Vivo V23 RAM safe and auto-fills Cinema Slots + Gallery.</p>
-        <label class="btn btn-p full mt">Bulk Import Photos (Up to 12)<input id="bulkFiles" type="file" accept="image/*" multiple hidden/></label>
+      return `<div class="card"><div class="row"><span class="eyebrow" style="margin:0">IndexedDB Media Vault (${kb} KB stored)</span><button type="button" id="clrAllMedBtn" class="mini" style="color:#fca5a5">Clear All</button></div>
+        <p class="muted mt">Select up to 12 JPG/PNG/WebP photos (max 15 MB each). Sequential compression protects Android RAM and auto-slots into Cinema + Gallery.</p>
+        <label class="btn btn-p full mt">Bulk Import Photos (Up to 12)<input id="bulkFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden/></label>
         <div id="bulkStat" class="muted mt"></div></div>
         <div class="card"><span class="eyebrow">Logo &amp; 5 Cinema Transformation Slots</span><div class="slot-grid">${slotCards}</div></div>
-        <div class="card"><span class="eyebrow">Proof &amp; Product Gallery (${(m.gallery || []).length}/8)</span>${galCards ? `<div class="ggrid">${galCards}</div>` : `<div class="slot-empty">Extra photos land here for 1-tap slot promotion.</div>`}</div>
-        <div class="card"><div class="row"><span class="eyebrow" style="margin:0">5-Shot Camera-Locked AI Prompt Director</span><button id="copyAllPrBtn" class="mini">Copy All 5</button></div>
-        <div class="stack mt">${prompts.map((pr, i) => `<div class="prompt-box"><div class="row mb"><strong class="gold">${esc(pr.slot)}</strong><button class="mini" data-cppr="${i}">Copy</button></div><div>${esc(pr.text)}</div></div>`).join("")}</div></div>`;
+        <div class="card"><span class="eyebrow">Proof &amp; Product Gallery (${m.gallery.length}/8)</span>${galCards ? `<div class="ggrid">${galCards}</div>` : `<div class="slot-empty">Extra photos land here for 1-tap slot promotion.</div>`}</div>
+        <div class="card"><div class="row"><span class="eyebrow" style="margin:0">5-Shot Camera-Locked AI Prompt Director</span><button type="button" id="copyAllPrBtn" class="mini">Copy All 5</button></div>
+        <div class="stack mt">${prompts.map((pr, i) => `<div class="prompt-box"><div class="row mb"><strong class="gold">${esc(pr.slot)}</strong><button type="button" class="mini" data-cppr="${i}">Copy</button></div><div>${esc(pr.text)}</div></div>`).join("")}</div></div>`;
     }
 
     function viewStudio(p) {
       const archs = [["cinema", "1. Scroll-Cinema Flagship"], ["industrial", "2. Industrial B2B Precision"], ["editorial", "3. Luxury Swiss Editorial"]];
       const colors = ["#d4af6a", "#38bdf8", "#22c55e", "#f97316", "#e11d48", "#a855f7"];
-      const items = (p.items || []).map((it, i) => `<div class="subcard"><div class="row"><strong class="gold">Package #${i + 1}</strong><button class="mini" data-deli="${i}" style="color:#fca5a5">Remove</button></div>
+      const items = p.items.map((it, i) => `<div class="subcard"><div class="row"><strong class="gold">Package #${i + 1}</strong><button type="button" class="mini" data-deli="${i}" style="color:#fca5a5">Remove</button></div>
         <input data-item="${i}:name" placeholder="Package / Product Name" value="${esc(it.name)}"/>
         <div class="g2"><input data-item="${i}:spec" placeholder="Spec / Gauge" value="${esc(it.spec)}"/><input data-item="${i}:unit" placeholder="Unit" value="${esc(it.unit)}"/></div>
         <div class="g2"><input type="number" data-item="${i}:price" placeholder="INR Rate" value="${esc(it.price)}"/><input type="number" data-item="${i}:moq" placeholder="MOQ" value="${esc(it.moq)}"/></div>
         <input data-item="${i}:desc" placeholder="1-line commercial benefit" value="${esc(it.desc)}"/></div>`).join("");
-      const faqs = (p.faqs || []).map((f, i) => `<div class="subcard"><div class="row"><strong class="gold">FAQ #${i + 1}</strong><button class="mini" data-delf="${i}" style="color:#fca5a5">Remove</button></div>
+      const faqs = p.faqs.map((f, i) => `<div class="subcard"><div class="row"><strong class="gold">FAQ #${i + 1}</strong><button type="button" class="mini" data-delf="${i}" style="color:#fca5a5">Remove</button></div>
         <input data-faq="${i}:q" placeholder="Buyer Question" value="${esc(f.q)}"/><textarea data-faq="${i}:a" placeholder="Clear Answer">${esc(f.a)}</textarea></div>`).join("");
       return `<div class="card"><span class="eyebrow">Output Website Architecture (3 Distinct Layouts)</span>
-        <div class="wrap-row">${archs.map(([k, l]) => `<button class="chip ${p.arch === k ? "on" : ""}" data-arch="${k}">${l}</button>`).join("")}</div>
-        <div class="wrap-row mt">${colors.map((c) => `<button class="swatch ${p.accent === c ? "on" : ""}" style="background:${c}" data-acc="${c}" aria-label="${c}"></button>`).join("")}</div>
+        <div class="wrap-row">${archs.map(([k, l]) => `<button type="button" class="chip ${p.arch === k ? "on" : ""}" data-arch="${k}">${l}</button>`).join("")}</div>
+        <div class="wrap-row mt">${colors.map((c) => `<button type="button" class="swatch ${p.accent === c ? "on" : ""}" style="background:${c}" data-acc="${c}" aria-label="Accent ${c}"></button>`).join("")}</div>
         <label class="mt">Stage 1 Headlines (comma-separated: Start, Mid, End)<input id="h1In" value="${esc((p.h1 || []).join(", "))}"/></label>
         <label>Stage 2 Macro Headlines (comma-separated)<input id="h2In" value="${esc((p.h2 || []).join(", "))}"/></label>
         <div class="g2"><label>Finale Title<input data-field="finaleTitle" value="${esc(p.finaleTitle)}"/></label><label>Delivery / SLA<input data-field="delivery" value="${esc(p.delivery)}"/></label></div>
+        <label>Finale Subtitle / Value Statement<textarea data-field="finaleSub">${esc(p.finaleSub)}</textarea></label>
         <label>Categories / Inquiry Modes (comma-separated)<input id="catsIn" value="${esc((p.categories || []).join(", "))}"/></label>
         <label>Trust Badges (comma-separated)<input id="bdgIn" value="${esc((p.badges || []).join(", "))}"/></label></div>
-        <div class="card"><div class="row"><span class="eyebrow" style="margin:0">Packages &amp; Pricing (${(p.items || []).length})</span><button id="addItemBtn" class="mini">+ Add</button></div>${items}</div>
-        <div class="card"><div class="row"><span class="eyebrow" style="margin:0">Buyer FAQs (${(p.faqs || []).length})</span><button id="addFaqBtn" class="mini">+ Add</button></div>${faqs}</div>`;
+        <div class="card"><div class="row"><span class="eyebrow" style="margin:0">Packages &amp; Pricing (${p.items.length})</span><button type="button" id="addItemBtn" class="mini">+ Add</button></div>${items}</div>
+        <div class="card"><div class="row"><span class="eyebrow" style="margin:0">Buyer FAQs (${p.faqs.length})</span><button type="button" id="addFaqBtn" class="mini">+ Add</button></div>${faqs}</div>`;
     }
 
     function viewPreview(p) {
       const qa = runCommercialQA(p, activeMedia);
       const rows = qa.checks.map((c) => `<div class="qrow"><span class="${c.ok ? "okc" : "badc"}">${c.ok ? "✓" : "✕"} ${esc(c.label)}</span><span class="muted">${c.ok ? `+${c.pts}` : esc(c.fix)}</span></div>`).join("");
       return `<div class="card"><div class="row mb"><span class="eyebrow" style="margin:0">Live Output Preview</span><div class="wrap-row">
-        <button class="chip ${viewMode === "mobile" ? "on" : ""}" data-vm="mobile">Mobile 390px</button>
-        <button class="chip ${viewMode === "full" ? "on" : ""}" data-vm="full">Desktop</button></div></div>
+        <button type="button" class="chip ${viewMode === "mobile" ? "on" : ""}" data-vm="mobile">Mobile 390px</button>
+        <button type="button" class="chip ${viewMode === "full" ? "on" : ""}" data-vm="full">Desktop</button></div></div>
         <div class="frame-wrap"><iframe id="liveFrame" class="frame ${viewMode}" title="Live Site Preview" sandbox="allow-scripts allow-popups allow-modals allow-same-origin"></iframe></div></div>
         <div class="card"><div class="row mb"><span class="eyebrow" style="margin:0">Commercial QA Gate (₹50k–₹1.5L Bar)</span><span class="pill ${qa.ready ? "ok" : "warn"}">${qa.score}/100 ${qa.ready ? "READY" : "LOCKED"}</span></div>${rows}</div>`;
     }
 
     function viewShip(p) {
-      const gh = loadGhCfg(), prop = buildProposal(p), qa = runCommercialQA(p, activeMedia);
-      return `<div class="card"><span class="eyebrow">Client Presentation &amp; Standalone Export</span>
-        <p class="muted mb">QA Score: <strong class="gold">${qa.score}/100</strong> • ${qa.ready ? "Passes commercial pitch gate." : "Add real visuals/phone to unlock 85+ status."}</p>
-        <div class="stack"><button id="demoBtn" class="btn btn-p full">Launch Fullscreen Client Presentation Mode</button>
-        <div class="g2"><button id="dlHtmlBtn" class="btn full">Download index.html</button><button id="shHtmlBtn" class="btn full">Native Android Share</button></div>
-        <button id="cpHtmlBtn" class="btn full">Copy Production HTML</button></div></div>
+      const gh = loadGhCfg(), prop = buildProposal(p), qa = runCommercialQA(p, activeMedia), estKb = mediaSizeKb(activeMedia) + 28;
+      return `<div class="card"><span class="eyebrow">Client Presentation &amp; Standalone Export (~${estKb} KB)</span>
+        <p class="muted mb">QA Score: <strong class="gold">${qa.score}/100</strong> • ${qa.ready ? "Passes commercial pitch gate." : "Add real visuals & verified phone to reach 85+."}</p>
+        <div class="stack"><button type="button" id="demoBtn" class="btn btn-p full">Launch Fullscreen Client Presentation Mode</button>
+        <div class="g2"><button type="button" id="dlHtmlBtn" class="btn full">Download index.html</button><button type="button" id="shHtmlBtn" class="btn full">Native Android Share</button></div>
+        <button type="button" id="cpHtmlBtn" class="btn full">Copy Production HTML</button></div></div>
         <div class="card"><span class="eyebrow">Direct GitHub Pages Publisher</span>
         <div class="g2"><label>Owner<input id="ghOwner" value="${esc(gh.owner)}"/></label><label>Repo<input id="ghRepo" value="${esc(gh.repo)}"/></label></div>
-        <div class="g2"><label>Branch<input id="ghBranch" value="${esc(gh.branch)}"/></label><label>Fine-Grained PAT<input id="ghToken" type="password" placeholder="ghp_... / github_pat_..." value="${esc(gh.token)}"/></label></div>
+        <div class="g2"><label>Branch<input id="ghBranch" value="${esc(gh.branch)}"/></label><label>Fine-Grained PAT<input id="ghToken" type="password" placeholder="github_pat_..." value="${esc(gh.token)}"/></label></div>
         <label class="chk-line"><input id="ghRem" type="checkbox" ${gh.rememberToken ? "checked" : ""}/><span>Remember PAT on this device (off = session only)</span></label>
-        <button id="pubGhBtn" class="btn btn-p full mt">Publish clients/${esc(slugify(p.id || p.name))}/index.html →</button>
+        <button type="button" id="pubGhBtn" class="btn btn-p full mt">Publish clients/${esc(slugify(p.id || p.name))}/index.html →</button>
         <div id="pubStat" class="muted mt"></div></div>
         <div class="card"><span class="eyebrow">Milestone Proposal &amp; Scope Boundary</span><pre class="prop">${esc(prop)}</pre>
-        <div class="g2 mt"><button id="cpPropBtn" class="btn full">Copy Proposal</button><button id="waPropBtn" class="btn btn-p full">Send on WhatsApp</button></div></div>`;
+        <div class="g2 mt"><button type="button" id="cpPropBtn" class="btn full">Copy Proposal</button><button type="button" id="waPropBtn" class="btn btn-p full">Send on WhatsApp</button></div></div>`;
     }
 
-    function draw() {
+    async function draw() {
       const p = cur(); updateHeader();
       document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
       $("view").innerHTML = ({ vault: viewVault, media: viewMedia, studio: viewStudio, preview: viewPreview, ship: viewShip }[tab] || viewVault)(p);
-      if (tab === "preview") $("liveFrame").srcdoc = renderClientSite(p, activeMedia);
+      if (tab === "preview") {
+        const htmlStr = await renderClientSite(p, activeMedia);
+        if (tab === "preview" && $("liveFrame")) $("liveFrame").srcdoc = htmlStr;
+      }
     }
 
-    /* ==================== EVENT DELEGATION (ZERO FOCUS LOSS) ==================== */
+    /* ==================== EVENT DELEGATION & ACCESSIBILITY ==================== */
     $("view").addEventListener("input", (e) => {
       const p = cur(), el = e.target;
-      if (el.dataset.field) { p[el.dataset.field] = el.dataset.num ? (Number(el.value) || 0) : el.value; persistMeta(); }
-      else if (el.dataset.item) { const [i, k] = el.dataset.item.split(":"); p.items[Number(i)][k] = (k === "price" || k === "moq") ? (Number(el.value) || 0) : el.value; persistMeta(); }
-      else if (el.dataset.faq) { const [i, k] = el.dataset.faq.split(":"); p.faqs[Number(i)][k] = el.value; persistMeta(); }
-      else if (el.id === "h1In") { p.h1 = el.value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 3); persistMeta(); }
+      if (el.dataset.field) {
+        let v = el.dataset.num ? (Number(el.value) || 0) : el.value;
+        if (el.dataset.field === "openH" || el.dataset.field === "closeH") v = clampHour(v, 10);
+        p[el.dataset.field] = v; persistMeta();
+      } else if (el.dataset.item) {
+        const [i, k] = el.dataset.item.split(":");
+        p.items[Number(i)][k] = (k === "price" || k === "moq") ? Math.max(k === "moq" ? 1 : 0, Number(el.value) || 0) : el.value;
+        persistMeta();
+      } else if (el.dataset.faq) {
+        const [i, k] = el.dataset.faq.split(":"); p.faqs[Number(i)][k] = el.value; persistMeta();
+      } else if (el.id === "h1In") { p.h1 = el.value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 3); persistMeta(); }
       else if (el.id === "h2In") { p.h2 = el.value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 3); persistMeta(); }
-      else if (el.id === "catsIn") { p.categories = el.value.split(",").map((s) => s.trim()).filter(Boolean); persistMeta(); }
-      else if (el.id === "bdgIn") { p.badges = el.value.split(",").map((s) => s.trim()).filter(Boolean); persistMeta(); }
+      else if (el.id === "catsIn") { p.categories = el.value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 6); persistMeta(); }
+      else if (el.id === "bdgIn") { p.badges = el.value.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 8); persistMeta(); }
     });
 
     $("view").addEventListener("change", async (e) => {
       const el = e.target;
       if (el.id === "bulkFiles" && el.files?.length) {
         const st = $("bulkStat");
-        try {
-          const { media, added } = await bulkCompressAndSlot(el.files, activeMedia, (msg) => { if (st) st.textContent = msg; });
-          activeMedia = media; await persistMedia(); draw(); toast(`${added} photo(s) compressed & slotted`);
-        } catch { toast("Image compression failed"); }
+        const { media, added, skipped } = await bulkCompressAndSlot(el.files, activeMedia, (msg) => { if (st) st.textContent = msg; });
+        activeMedia = media; await persistMedia(); draw();
+        toast(skipped ? `${added} slotted, ${skipped} rejected (type/size limit)` : `${added} photo(s) compressed & slotted`);
       } else if (el.dataset.slotup && el.files?.[0]) {
         const slot = el.dataset.slotup;
         try {
           toast("Compressing photo...");
           const { src } = await compressFile(el.files[0], slot === "logo" ? 520 : 1280, slot === "logo");
           activeMedia[slot] = src; await persistMedia(); draw(); toast(`${slot.toUpperCase()} updated`);
-        } catch { toast("Invalid image file"); }
+        } catch (err) { toast(err.message || "Invalid image file"); }
       } else if (el.id === "impJsonIn" && el.files?.[0]) {
         try {
           const parsed = JSON.parse(await el.files[0].text());
-          if (!parsed.project?.id) throw new Error("Invalid backup");
-          vault.projects[parsed.project.id] = parsed.project;
-          if (parsed.media) await idbPut("media", parsed.project.id, { ...emptyMedia(), ...parsed.media });
-          await switchProject(parsed.project.id); toast("Client backup restored");
+          if (!parsed.project?.name) throw new Error("Invalid backup");
+          const sp = sanitizeProject(parsed.project);
+          vault.projects[sp.id] = sp;
+          await idbPut("media", sp.id, sanitizeMedia(parsed.media));
+          await switchProject(sp.id); toast("Sanitized client backup restored");
         } catch { toast("Invalid client JSON backup"); }
       }
     });
@@ -929,74 +1090,86 @@ ${buildSharedCRMModal(p)}${buildExportRuntime(p, phone)}</body></html>`;
       if (b.id === "addCliBtn") {
         const name = ($("ncName")?.value || "").trim(); if (!name) return toast("Enter brand name first");
         const np = createClientProject(name, $("ncNiche")?.value.trim(), $("ncPhone")?.value.trim(), $("ncAddr")?.value.trim(), $("ncArch")?.value);
+        if (vault.projects[np.id]) np.id = `${np.id}-${Date.now().toString().slice(-3)}`;
         vault.projects[np.id] = np; await idbPut("media", np.id, emptyMedia()); await switchProject(np.id);
       } else if (b.id === "delCliBtn") {
-        askConfirm(`Delete "${p.name}" and all its stored photos permanently?`, async () => {
+        askConfirm(`Delete "${p.name}" and its isolated media vault permanently?`, async () => {
           const id = p.id; delete vault.projects[id]; await idbDel("media", id).catch(() => {});
+          try { localStorage.removeItem("sf_crm_" + id); } catch {}
           await switchProject(Object.keys(vault.projects)[0]); toast("Client deleted");
         });
       } else if (b.id === "expJsonBtn") {
-        const blob = new Blob([JSON.stringify({ project: p, media: activeMedia })], { type: "application/json" });
+        const safeCopy = { ...p, adminPin: "" };
+        const blob = new Blob([JSON.stringify({ schema: 2, project: safeCopy, media: activeMedia })], { type: "application/json" });
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${p.id}-studioforge-backup.json`; a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500); toast("Client JSON backup downloaded");
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500); toast("Client JSON backup downloaded (PIN omitted)");
       } else if (b.id === "pingCrmBtn") {
         const u = (p.crmUrl || "").trim(), out = $("crmPingMsg");
-        if (!u) return toast("Paste Apps Script Web App URL first");
+        if (!isValidCrmUrl(u)) return toast("URL must be https://script.google.com/macros/s/.../exec");
         out.textContent = "Testing CRM endpoint...";
-        try { const r = await fetch(u, { redirect: "follow" }); const j = await r.json(); out.textContent = j.ok ? `✓ ${j.service || "CRM Online"}` : "Unexpected response"; }
-        catch { out.textContent = "✕ Reachability failed — check 'Anyone' Web App deploy"; }
+        try { const r = await fetch(u, { redirect: "follow", cache: "no-store" }); const j = await r.json(); out.textContent = j.ok ? `✓ ${j.service || "CRM Online"}` : "Unexpected JSON response"; }
+        catch { out.textContent = "✕ Reachability failed — check Apps Script 'Anyone' deploy"; }
       } else if (b.dataset.clrs) { activeMedia[b.dataset.clrs] = ""; await persistMedia(); draw(); toast("Slot cleared"); }
-      else if (b.id === "clrAllMedBtn") { askConfirm(`Clear all photos for "${p.name}"?`, async () => { activeMedia = emptyMedia(); await persistMedia(); draw(); toast("Media cleared"); }); }
+      else if (b.id === "clrAllMedBtn") { askConfirm(`Clear all stored photos for "${p.name}"?`, async () => { activeMedia = emptyMedia(); await persistMedia(); draw(); toast("Media cleared"); }); }
       else if (b.dataset.prom) {
         const [slot, idx] = b.dataset.prom.split(":"), i = Number(idx), img = activeMedia.gallery[i];
         if (img) { activeMedia.gallery.splice(i, 1); if (activeMedia[slot]) activeMedia.gallery.unshift(activeMedia[slot]); activeMedia[slot] = img; await persistMedia(); draw(); toast(`Moved to ${slot.toUpperCase()}`); }
       } else if (b.dataset.delg !== undefined) { activeMedia.gallery.splice(Number(b.dataset.delg), 1); await persistMedia(); draw(); }
       else if (b.dataset.cppr !== undefined) { const pr = buildPromptPack(p)[Number(b.dataset.cppr)]; if (pr) copyText(pr.text, pr.slot); }
       else if (b.id === "copyAllPrBtn") { copyText(buildPromptPack(p).map((x) => `${x.slot}:\n${x.text}`).join("\n\n"), "All 5 Prompts"); }
-      else if (b.dataset.arch) { p.arch = b.dataset.arch; persistMeta(true); draw(); }
-      else if (b.dataset.acc) { p.accent = b.dataset.acc; persistMeta(true); draw(); }
-      else if (b.id === "addItemBtn") { p.items.push({ name: "New Package", spec: "Standard Spec", unit: "Unit", price: 1500, moq: 1, desc: "Key commercial benefit" }); persistMeta(true); draw(); }
-      else if (b.dataset.deli !== undefined) { p.items.splice(Number(b.dataset.deli), 1); persistMeta(true); draw(); }
-      else if (b.id === "addFaqBtn") { p.faqs.push({ q: "Common buyer question?", a: "Clear direct answer." }); persistMeta(true); draw(); }
-      else if (b.dataset.delf !== undefined) { p.faqs.splice(Number(b.dataset.delf), 1); persistMeta(true); draw(); }
+      else if (b.dataset.arch) { p.arch = b.dataset.arch; await persistMeta(true); draw(); }
+      else if (b.dataset.acc) { p.accent = safeHex(b.dataset.acc); await persistMeta(true); draw(); }
+      else if (b.id === "addItemBtn") { p.items.push({ name: "New Package", spec: "Standard Spec", unit: "Unit", price: 1500, moq: 1, desc: "Key commercial benefit" }); await persistMeta(true); draw(); }
+      else if (b.dataset.deli !== undefined) { p.items.splice(Number(b.dataset.deli), 1); await persistMeta(true); draw(); }
+      else if (b.id === "addFaqBtn") { p.faqs.push({ q: "Common buyer question?", a: "Clear direct answer." }); await persistMeta(true); draw(); }
+      else if (b.dataset.delf !== undefined) { p.faqs.splice(Number(b.dataset.delf), 1); await persistMeta(true); draw(); }
       else if (b.dataset.vm) { viewMode = b.dataset.vm; draw(); }
-      else if (b.id === "demoBtn") { $("demoFrame").srcdoc = renderClientSite(p, activeMedia); $("demoModal").classList.add("on"); }
+      else if (b.id === "demoBtn") { $("demoFrame").srcdoc = await renderClientSite(p, activeMedia); openModal("demoModal"); $("closeDemo").focus(); }
       else if (b.id === "dlHtmlBtn" || b.id === "shHtmlBtn") {
-        const htmlStr = renderClientSite(p, activeMedia), fname = `${slugify(p.id || p.name)}-index.html`, blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+        const htmlStr = await renderClientSite(p, activeMedia), fname = `${slugify(p.id || p.name)}-index.html`, blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
         if (b.id === "shHtmlBtn" && navigator.canShare) {
           const f = new File([blob], fname, { type: "text/html" });
           if (navigator.canShare({ files: [f] })) { await navigator.share({ title: `${p.name} Website`, files: [f] }).catch(() => {}); return toast("Share sheet opened"); }
         }
         const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1500); toast(`${fname} downloaded`);
-      } else if (b.id === "cpHtmlBtn") { copyText(renderClientSite(p, activeMedia), "Production HTML"); }
+      } else if (b.id === "cpHtmlBtn") { copyText(await renderClientSite(p, activeMedia), "Production HTML"); }
       else if (b.id === "cpPropBtn") { copyText(buildProposal(p), "Proposal"); }
       else if (b.id === "waPropBtn") { window.open(`https://wa.me/?text=${encodeURIComponent(buildProposal(p))}`, "_blank"); }
       else if (b.id === "pubGhBtn") {
-        const st = $("pubStat"); st.textContent = "Publishing standalone build to GitHub...";
+        const st = $("pubStat"); b.disabled = true; st.textContent = "Publishing standalone build to GitHub...";
         try {
-          const res = await publishToGitHub(p, renderClientSite(p, activeMedia), { owner: $("ghOwner").value, repo: $("ghRepo").value, branch: $("ghBranch").value, token: $("ghToken").value, rememberToken: $("ghRem").checked });
+          const htmlStr = await renderClientSite(p, activeMedia);
+          const res = await publishToGitHub(p, htmlStr, { owner: $("ghOwner").value, repo: $("ghRepo").value, branch: $("ghBranch").value, token: $("ghToken").value, rememberToken: $("ghRem").checked });
           st.innerHTML = `✓ Published (${esc(res.path)}). Live in ~45s: <a href="${esc(res.liveUrl)}" target="_blank" rel="noreferrer" style="color:#4ade80;text-decoration:underline">${esc(res.liveUrl)}</a>`;
           toast("Published to GitHub Pages!");
         } catch (err) { st.textContent = `✕ ${err.message}`; toast("Publish failed"); }
+        finally { b.disabled = false; }
       }
     });
 
     document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { tab = b.dataset.tab; draw(); }));
-    $("closeDemo").addEventListener("click", () => { $("demoModal").classList.remove("on"); $("demoFrame").srcdoc = ""; });
-    $("cfmNo").addEventListener("click", () => { $("cfmModal").classList.remove("on"); confirmFn = null; });
-    $("cfmYes").addEventListener("click", async () => { $("cfmModal").classList.remove("on"); const fn = confirmFn; confirmFn = null; if (fn) await fn(); });
+    $("closeDemo").addEventListener("click", () => closeModals(false));
+    $("cfmNo").addEventListener("click", () => closeModals(false));
+    $("cfmYes").addEventListener("click", async () => { const fn = confirmFn; closeModals(false); if (fn) await fn(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(false); });
+    addEventListener("popstate", () => { if ($("demoModal").classList.contains("on") || $("cfmModal").classList.contains("on")) closeModals(true); });
 
     (async () => {
       try {
         const saved = await idbGet("meta", "vault_v2");
-        if (saved?.projects && Object.keys(saved.projects).length) vault = saved;
-        else {
-          const mir = JSON.parse(localStorage.getItem(META_MIRROR) || "null");
-          if (mir?.projects && Object.keys(mir.projects).length) vault = mir;
+        if (saved?.projects && Object.keys(saved.projects).length) {
+          vault = saved;
+        } else {
+          const mig = await tryMigrateV1();
+          if (mig) { vault = mig; await flushMeta(); toast("Migrated V1 vault safely"); }
+          else {
+            const mir = JSON.parse(localStorage.getItem(META_MIRROR) || "null");
+            if (mir?.projects && Object.keys(mir.projects).length) vault = mir;
+          }
         }
       } catch {}
-      activeMedia = { ...emptyMedia(), ...((await idbGet("media", cur().id).catch(() => null)) || {}) };
+      activeMedia = sanitizeMedia(await idbGet("media", cur().id).catch(() => null));
       draw();
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
     })();
