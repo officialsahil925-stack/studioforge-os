@@ -1,0 +1,52 @@
+{
+  "accent": "#d4af6a",
+  "kicker": "Balitikuri, Howrah • Luxury Detailing Bay",
+  "h1": [
+    "BRING IT DIRTY.",
+    "SCROLL TO WASH IT.",
+    "MIRROR CLEAN."
+  ],
+  "h2": [
+    "LOOK CLOSER.",
+    "SWIRLS OUT. GLASS ON.",
+    "9H CERAMIC SHIELD."
+  ],
+  "finale_title": "KEYS BACK. JAW DROPS.",
+  "finale_sub": "Lock your detailing bay slot in 15 seconds with instant WhatsApp confirmation.",
+  "categories": [
+    "Hatchback",
+    "Sedan",
+    "SUV / 4x4",
+    "Superbike"
+  ],
+  "packages": [
+    {
+      "n": "3-Step Paint Correction",
+      "p": 2499,
+      "s": "Swirl & haze removal + mirror polish"
+    },
+    {
+      "n": "9H Ceramic Glass Shield",
+      "p": 4999,
+      "s": "Hydrophobic 3-yr gloss protection"
+    },
+    {
+      "n": "Full Cabin + Exterior Spa",
+      "p": 1499,
+      "s": "Deep vacuum, steam & foam detail"
+    }
+  ],
+  "prompts": {
+    "s2_clean": "Three-quarter front-left DSLR studio photo of a modern obsidian jet-black luxury SUV centered in a dark matte car detailing bay, flawless mirror-black 9H ceramic paint reflecting linear white overhead LED light bars, spotless black alloy wheels, clean dark concrete floor, blank matte black license plate, no text, no watermark",
+    "s1_dirty_edit": "Keep the exact same SUV, exact camera angle, bay walls, and overhead LED lights: cover the entire SUV body, hood, doors, windshield edges, and wheels heavily in dried brown mud splatters, road grime, dust haze, and muddy concrete floor around tires, no text",
+    "s4_macro_clean": "Extreme 85mm macro close-up of a glossy jet-black car hood curve reflecting a sharp curved white LED tube light, flawless liquid-mirror ceramic clearcoat with tiny crisp spherical water droplets beading on the dark paint, luxury detailing studio, no text",
+    "s3_macro_dirty_edit": "Keep the exact same macro black car hood angle and curved white LED reflection: remove water droplets and cover the dark paint around the reflection in dense circular spiderweb swirl marks, fine scratches, and dull oxidized haze, no text",
+    "s5_finale_edit": "Keep the exact same mirror-glossy jet-black SUV inside the dark detailing bay: open the wide industrial roller garage door behind the car revealing warm golden hour amber sunset sky pouring volumetric golden rays across the ceramic paint and wet dark concrete floor, darker space on right side for UI, no text"
+  },
+  "brand": "Drive & Shine",
+  "slug": "drive-shine",
+  "niche": "Luxury Car & Bike Detailing Studio",
+  "location": "Balitikuri, Howrah",
+  "phone": "916292070697",
+  "admin_pin": "2026"
+}

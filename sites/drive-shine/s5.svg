@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<defs><radialGradient id="g" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#d4af6a" stop-opacity=".28"/><stop offset="100%" stop-color="#050608"/></radialGradient></defs>
+<rect width="1280" height="720" fill="#050608"/><rect width="1280" height="720" fill="url(#g)"/>
+<text x="50%" y="52%" text-anchor="middle" fill="#fff" opacity=".22" font-family="sans-serif" font-size="44" letter-spacing="12">DRIVE & SHINE</text></svg>
