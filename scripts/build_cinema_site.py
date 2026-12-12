@@ -18,13 +18,25 @@ def normalize_bp(bp):
     bp["h2"] = triple(bp.get("h2"), ["LOOK CLOSER.", "EVERY FLAW GONE.", "PURE PERFECTION."])
     cats = [str(x).strip() for x in (bp.get("categories") if isinstance(bp.get("categories"), list) else []) if str(x).strip()]
     bp["categories"] = cats[:4] if cats else ["Standard", "Premium", "Flagship", "Custom"]
-    pkgs = []
-    for x in (bp.get("packages") if isinstance(bp.get("packages"), list) else []):
-        if isinstance(x, dict):
-            pkgs.append({"n": str(x.get("n") or "Signature Package"), "p": clean_int(x.get("p"), 2499), "s": str(x.get("s") or "Premium studio service")})
+    pkgs = [{"n": str(x.get("n") or "Signature"), "p": clean_int(x.get("p"), 2499), "s": str(x.get("s") or "Premium studio service")}
+            for x in (bp.get("packages") if isinstance(bp.get("packages"), list) else []) if isinstance(x, dict)]
     bp["packages"] = pkgs[:4] if pkgs else [{"n": "Signature Package", "p": 2499, "s": "Complete flagship transformation"}]
     bp["accent"] = bp.get("accent") if re.match(r"^#[0-9a-fA-F]{6}$", str(bp.get("accent", ""))) else "#d4af6a"
     return bp
+
+def resolve_visuals(assets):
+    real = [assets.get(k) for k in ("s2", "s5", "s4", "s1", "s3") if assets.get(k) and not str(assets.get(k)).endswith(".svg")]
+    best = real[0] if real else assets.get("s2", "s2.svg")
+    def pick(slot, fallback):
+        f = assets.get(slot, "")
+        return (f, False) if (f and not f.endswith(".svg")) else (fallback, True)
+    s2, _ = pick("s2", best)
+    s1, s1_fx = pick("s1", s2)
+    s4, _ = pick("s4", s2)
+    s3, s3_fx = pick("s3", s4)
+    s5, s5_fx = pick("s5", s2)
+    return {"s1": s1, "s2": s2, "s3": s3, "s4": s4, "s5": s5,
+            "s1_cls": "raw-fx" if s1_fx else "", "s3_cls": "raw-fx" if s3_fx else "", "s5_cls": "sun-fx" if s5_fx else ""}
 
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
@@ -35,25 +47,27 @@ TEMPLATE = r"""<!DOCTYPE html>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--acc:__ACCENT__;--bg:#040507;--ink:#f5f6f8;--muted:#9ea6b5}
-    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;background:var(--bg)}
-    body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;overflow-x:clip}
     .nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(4,5,7,.88),transparent)}
     .brand{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.14em;color:#fff}
     .nbtns{display:flex;gap:8px}.pill{padding:8px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);background:rgba(4,5,7,.58);backdrop-filter:blur(10px);color:#fff;text-decoration:none;cursor:pointer}
     .pill.g{background:var(--acc);color:#050608;border-color:var(--acc)}
-    .track{position:relative;height:240vh}.stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;background:#040507}
-    .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;pointer-events:none;user-select:none}
+    .track{position:relative;height:220vh}.stage{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;background:#040507}
+    .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none}
+    .raw-fx{filter:grayscale(.72) sepia(.32) brightness(.52) contrast(1.18)}
+    .sun-fx{filter:sepia(.28) saturate(1.35) brightness(.85)}
     .after{clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0);will-change:clip-path}
     .beam{position:absolute;top:0;bottom:0;left:calc(var(--p,0) * 100%);width:3px;background:#fff;box-shadow:0 0 24px 6px rgba(255,255,255,.85),0 0 55px 12px var(--acc);z-index:4;pointer-events:none}
-    .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 35%,rgba(4,5,7,.72) 100%),linear-gradient(180deg,rgba(4,5,7,.45) 0%,transparent 35%,rgba(4,5,7,.9) 100%);z-index:5;pointer-events:none}
+    .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 35%,rgba(4,5,7,.7) 100%),linear-gradient(180deg,rgba(4,5,7,.45) 0%,transparent 35%,rgba(4,5,7,.9) 100%);z-index:5;pointer-events:none}
     .hud{position:absolute;left:0;right:0;bottom:8vh;z-index:6;padding:0 20px;max-width:1200px;margin:0 auto;pointer-events:none}
     .kicker{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
     .big{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.1rem,11vw,7.2rem);line-height:.9;letter-spacing:.02em;color:#fff;text-shadow:0 12px 40px rgba(0,0,0,.78)}
     .cue{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-    .finale{position:relative;min-height:100vh;display:grid;align-items:center;overflow:hidden;padding:88px 18px 46px}
+    .finale{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:88px 18px 46px}
     .fwrap{position:relative;z-index:6;width:100%;max-width:1180px;margin:0 auto;display:grid;gap:26px;align-items:end}
     @media(min-width:860px){.fwrap{grid-template-columns:1.1fr .9fr;align-items:center}}
-    .glass{background:rgba(9,11,16,.74);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.68)}
+    .glass{background:rgba(9,11,16,.76);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.68)}
     .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
     .ch{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#d7dce6;font-size:11px;font-weight:700;cursor:pointer}.ch.on{background:var(--acc);color:#050608;border-color:var(--acc)}
     .pkg{width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -69,9 +83,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 </head>
 <body>
   <nav class="nav"><div class="brand">__BRAND__</div><div class="nbtns"><button id="admBtn" class="pill">Admin</button><a href="#book" class="pill g">Book Now</a></div></nav>
-  <section class="track" id="t1" style="--p:0.06"><div class="stage"><img class="layer" src="./__S1__" alt="Before"><img class="layer after" src="./__S2__" alt="After"><div class="beam"></div><div class="vig"></div><div class="hud"><div class="kicker">__KICKER__</div><h1 class="big" id="h1">__H1A__</h1><div class="cue" id="c1">↓ Scroll To Reveal</div></div></div></section>
-  <section class="track" id="t2" style="--p:0.06"><div class="stage"><img class="layer" src="./__S3__" alt="Macro Before"><img class="layer after" src="./__S4__" alt="Macro After"><div class="beam"></div><div class="vig"></div><div class="hud"><div class="kicker">Precision Craft • Close-Up</div><h2 class="big" id="h2">__H2A__</h2><div class="cue" id="c2">↓ Scroll To Inspect</div></div></div></section>
-  <section class="finale" id="book"><img class="layer" src="./__S5__" alt="Finale"><div class="vig" style="background:linear-gradient(90deg,rgba(4,5,7,.58) 0%,rgba(4,5,7,.28) 45%,rgba(4,5,7,.9) 100%)"></div>
+  <section class="track" id="t1" style="--p:0.08"><div class="stage"><img class="layer __S1C__" src="./__S1__" alt="Before"><img class="layer after" src="./__S2__" alt="After"><div class="beam"></div><div class="vig"></div><div class="hud"><div class="kicker">__KICKER__</div><h1 class="big" id="h1">__H1A__</h1><div class="cue" id="c1">↓ Scroll To Reveal</div></div></div></section>
+  <section class="track" id="t2" style="--p:0.08"><div class="stage"><img class="layer __S3C__" src="./__S3__" alt="Macro Before"><img class="layer after" src="./__S4__" alt="Macro After"><div class="beam"></div><div class="vig"></div><div class="hud"><div class="kicker">Precision Craft • Close-Up</div><h2 class="big" id="h2">__H2A__</h2><div class="cue" id="c2">↓ Scroll To Inspect</div></div></div></section>
+  <section class="finale" id="book"><img class="layer __S5C__" src="./__S5__" alt="Finale"><div class="vig" style="background:linear-gradient(90deg,rgba(4,5,7,.58) 0%,rgba(4,5,7,.28) 45%,rgba(4,5,7,.9) 100%)"></div>
     <div class="fwrap"><div><div class="kicker">__LOCATION__</div><h2 class="big">__FINALE_TITLE__</h2><p style="color:#d6dce8;font-size:14px;max-width:440px;margin-top:10px">__FINALE_SUB__</p><div style="margin-top:14px"><a href="tel:+__PHONE__" class="pill">Call Directly</a></div></div>
     <div class="glass"><div id="bForm"><div class="kicker" style="margin-bottom:4px">Instant Booking &amp; Quote</div><div class="chips" id="catChips"></div><div id="pkgList"></div>
     <div class="g2"><input id="bName" placeholder="Your Name"><input id="bPhone" placeholder="Phone / WhatsApp"></div>
@@ -83,7 +97,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div id="admData" style="display:none;overflow:auto"><div id="admNote" style="color:#9ea6b5;font-size:11px;margin-top:6px"></div><table><thead><tr><th>Buyer</th><th>Details</th><th>Package</th><th>INR</th><th>Status</th></tr></thead><tbody id="lRows"></tbody></table></div></div></div>
   <script>
     const CFG=__CFG__, $=id=>document.getElementById(id), KEY="sf_auto_leads_"+CFG.slug;
-    const tracks=[{el:$("t1"),h:$("h1"),c:$("c1"),t3:CFG.h1,cur:.06,t:.06},{el:$("t2"),h:$("h2"),c:$("c2"),t3:CFG.h2,cur:.06,t:.06}];
+    const tracks=[{el:$("t1"),h:$("h1"),c:$("c1"),t3:CFG.h1,cur:.08,t:.08},{el:$("t2"),h:$("h2"),c:$("c2"),t3:CFG.h2,cur:.08,t:.08}];
     function onScroll(){tracks.forEach(x=>{const r=x.el.getBoundingClientRect(),sp=Math.max(1,r.height-innerHeight);x.t=Math.max(.04,Math.min(1,(-r.top)/sp));});}
     addEventListener("scroll",onScroll,{passive:true}); onScroll();
     (function loop(){tracks.forEach(x=>{x.cur+=(x.t-x.cur)*.14;x.el.style.setProperty("--p",x.cur.toFixed(4));if(x.cur<.28){x.h.textContent=x.t3[0];x.c.textContent="↓ Keep Scrolling";}else if(x.cur<.82){x.h.textContent=x.t3[1];x.c.textContent=Math.round(x.cur*100)+"% Transformed";}else{x.h.textContent=x.t3[2];x.c.textContent="Next Stage ↓";}});requestAnimationFrame(loop);})();
@@ -107,7 +121,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     $("pinGo").onclick=async()=>{
       const pin=$("pinIn").value.trim(); if(pin!==CFG.pin){$("pinErr").textContent="Wrong PIN";return;}
       $("pinBox").style.display="none"; $("admData").style.display="block"; leads=JSON.parse(localStorage.getItem(KEY)||"[]");
-      $("admNote").textContent=CFG.crm?"Syncing Google Sheet CRM...":"Local CRM Active (Connect crm/Code.gs URL for Cloud Sync)"; drawLeads();
+      $("admNote").textContent=CFG.crm?"Syncing Google Sheet CRM...":"Local CRM Active"; drawLeads();
       if(CFG.crm){try{const r=await fetch(CFG.crm,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"getLeads",payload:{pin}}),redirect:"follow"});const j=await r.json();if(j.ok&&j.leads){leads=j.leads;$("admNote").textContent=`Google Sheet Synced (${leads.length} leads)`;drawLeads();}}catch{}}
     };
   </script>
@@ -128,19 +142,19 @@ def main():
     slug = re.sub(r"[^a-z0-9]+", "-", brand.lower()).strip("-") or "client-site"
     sdir = Path("sites") / slug
     bp = normalize_bp(json.loads((sdir / "blueprint.json").read_text(encoding="utf-8")))
-    assets = json.loads((sdir / "assets.json").read_text(encoding="utf-8"))
+    v = resolve_visuals(json.loads((sdir / "assets.json").read_text(encoding="utf-8")))
     crm = os.environ.get("CRM_URL", "").strip() or bp.get("crm_url", "")
     cfg = {"brand": bp["brand"], "slug": slug, "phone": bp["phone"], "pin": str(bp.get("admin_pin", "2026")), "crm": crm, "h1": bp["h1"], "h2": bp["h2"], "categories": bp["categories"], "packages": bp["packages"]}
     rep = {
-        "__BRAND__": html.escape(bp["brand"]), "__KICKER__": html.escape(bp.get("kicker", "")),
-        "__ACCENT__": bp["accent"], "__LOCATION__": html.escape(bp.get("location", "")),
-        "__PHONE__": html.escape(bp["phone"]), "__H1A__": html.escape(bp["h1"][0]), "__H2A__": html.escape(bp["h2"][0]),
+        "__BRAND__": html.escape(bp["brand"]), "__KICKER__": html.escape(bp.get("kicker", "")), "__ACCENT__": bp["accent"],
+        "__LOCATION__": html.escape(bp.get("location", "")), "__PHONE__": html.escape(bp["phone"]),
+        "__H1A__": html.escape(bp["h1"][0]), "__H2A__": html.escape(bp["h2"][0]),
         "__FINALE_TITLE__": html.escape(bp.get("finale_title", "READY TODAY.")), "__FINALE_SUB__": html.escape(bp.get("finale_sub", "")),
-        "__S1__": assets["s1"], "__S2__": assets["s2"], "__S3__": assets["s3"], "__S4__": assets["s4"], "__S5__": assets["s5"],
-        "__CFG__": jdump(cfg)
+        "__S1__": v["s1"], "__S2__": v["s2"], "__S3__": v["s3"], "__S4__": v["s4"], "__S5__": v["s5"],
+        "__S1C__": v["s1_cls"], "__S3C__": v["s3_cls"], "__S5C__": v["s5_cls"], "__CFG__": jdump(cfg)
     }
     out = TEMPLATE
-    for k, v in rep.items(): out = out.replace(k, v)
+    for k, val in rep.items(): out = out.replace(k, val)
     (sdir / "index.html").write_text(out, encoding="utf-8")
     rebuild_hub()
     log(f"Built live cinema site -> {sdir / 'index.html'} ({len(out)//1024} KB)")
