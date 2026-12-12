@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07090d">
+  <title>StudioForge OS — Flagship Builder</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#07090d;--panel:#10141e;--line:rgba(255,255,255,.1);--ink:#f4f6fa;--muted:#8f9ab0;--acc:#d4af6a}
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,sans-serif;padding:58px 0 76px;min-height:100vh}
+    .top{position:fixed;top:0;left:0;right:0;z-index:20;height:54px;background:rgba(7,9,13,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+    .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:.04em}
+    .logo img{width:26px;height:26px;border-radius:7px}
+    .pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+    .pill.ok{background:rgba(34,197,94,.16);color:#4ade80;border-color:rgba(34,197,94,.4)}
+    .pill.warn{background:rgba(212,175,106,.15);color:var(--acc);border-color:rgba(212,175,106,.4)}
+    #view{max-width:720px;margin:0 auto;padding:12px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+    .subcard{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;display:grid;gap:8px}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:8px;display:block}
+    .muted{font-size:12px;color:var(--muted);line-height:1.45}.gold{color:var(--acc)}.mt{margin-top:10px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .stack{display:grid;gap:8px}.chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer}
+    .chip.on{background:var(--acc);color:#07090d;border-color:var(--acc)}
+    .swatch{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}.swatch.on{border-color:#fff;transform:scale(1.1)}
+    label{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}
+    input{width:100%;margin-top:4px;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:#070a10;color:var(--ink);font:inherit;font-size:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .btn-p{background:var(--acc);color:#07090d;border-color:var(--acc)}.full{width:100%}
+    .mini{padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer}
+    .prev-img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.prev-img.contain{object-fit:contain;background:#07090d;padding:6px}
+    .empty{height:92px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;padding:8px}
+    .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+    .gcard{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#07090d}.gcard img{width:100%;height:88px;object-fit:cover;display:block}
+    .gact{display:flex;border-top:1px solid var(--line)}.gact button{flex:1;padding:6px 2px;border:0;background:transparent;color:var(--ink);font-size:10px;font-weight:700;cursor:pointer}
+    .frame-wrap{background:#020305;border-radius:14px;padding:8px;border:1px solid var(--line);overflow:hidden}
+    .frame{width:100%;height:62vh;border:0;border-radius:10px;background:#fff;display:block;margin:0 auto}.frame.mobile{max-width:390px}
+    .qrow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:12px}
+    .okc{color:#4ade80;font-weight:600}.badc{color:#f87171;font-weight:600}
+    .prop{background:#070a10;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;line-height:1.5;white-space:pre-wrap;color:#d6dce8;max-height:220px;overflow:auto}
+    .bnav{position:fixed;bottom:0;left:0;right:0;z-index:20;height:66px;background:rgba(7,9,13,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px}
+    .bnav button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px;cursor:pointer}
+    .bnav button.on{color:var(--acc);background:rgba(212,175,106,.1)}
+    .modal{position:fixed;inset:0;z-index:50;background:#000;display:none}.modal.on{display:block}
+    .modal iframe{width:100%;height:100%;border:0}.mclose{position:fixed;top:12px;right:12px;z-index:55;padding:9px 14px;border-radius:999px;border:1px solid var(--acc);background:rgba(7,9,13,.9);color:var(--acc);font-size:12px;font-weight:800;cursor:pointer}
+    #toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;background:var(--acc);color:#07090d;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:800;transition:.2s;z-index:60}
+    #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="logo"><img src="./icon.svg" alt="SF"/><span id="hdrBrand">StudioForge OS</span></div>
+    <span id="qaBadge" class="pill warn">0/100</span>
+  </header>
+  <main id="view"></main>
+  <nav class="bnav">
+    <button data-tab="vault" class="on"><span>Vault</span></button>
+    <button data-tab="media"><span>Media</span></button>
+    <button data-tab="studio"><span>Studio</span></button>
+    <button data-tab="preview"><span>Preview</span></button>
+    <button data-tab="ship"><span>Ship</span></button>
+  </nav>
+  <div id="demoModal" class="modal"><button id="closeDemo" class="mclose">✕ Exit Demo</button><iframe id="demoFrame" sandbox="allow-scripts allow-popups allow-modals allow-same-origin"></iframe></div>
+  <div id="toast"></div>
+  <script type="module" src="./modules/app-ui.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});</script>
+</body>
+</html>
